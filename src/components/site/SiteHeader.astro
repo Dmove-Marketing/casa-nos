@@ -7,7 +7,9 @@ interface Props {
   /** página ativa no menu */
   active?: 'blog';
 }
+import config from '../../../config.json';
 const { home = false, active } = Astro.props;
+const logo = `${config.media.cdn_base}/photos/CasaNos_Logo_Rubi_header.webp`;
 const p = home ? '' : '/';
 const esquerda = [
   { href: home ? '#topo' : '/', label: 'Home' },
@@ -30,7 +32,7 @@ const atual = (key?: string) => (active && key === active ? 'page' : undefined);
     <ul class="nav-links nav-esq">
       {esquerda.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
     </ul>
-    <a class="nav-logo" href={home ? '#topo' : '/'} aria-label="CasaNós, voltar ao início"><svg viewBox="-1 0 83 169.5" aria-hidden="true"><use href="#logo" /></svg></a>
+    <a class="nav-logo" href={home ? '#topo' : '/'} aria-label="CasaNós, voltar ao início"><img src={logo} alt="" width="95" height="192" fetchpriority="high" /></a>
     <ul class="nav-links nav-dir">
       {direita.map((l) => <li><a href={l.href} aria-current={atual(l.key)}>{l.label}</a></li>)}
     </ul>

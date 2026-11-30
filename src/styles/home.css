@@ -218,8 +218,8 @@ html.anima .hero-acao{opacity:0;transform:translateY(16px)}
   br.m{display:inline}
   .so-desk{display:none}
   .so-cel{display:block}
-  .nav-logo svg{height:48px}
-  .nav.solida .nav-logo svg{height:40px}
+  .nav-logo img{height:48px}
+  .nav.solida .nav-logo img{height:40px}
   .hero-nevoa{background-image:url("https://media.dmove.com.br/clients/casa-nos/photos/hero-banquete-nevoa-celular.webp")}
   .hero-cena-d{display:none}
   .hero-cena-m{display:block}
