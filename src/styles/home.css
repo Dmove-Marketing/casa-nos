@@ -39,6 +39,10 @@ html.anima .hero{height:210vh}
 .fato-num{font-family:var(--fonte-titulo);font-weight:300;font-size:clamp(44px,4.9vw,80px);line-height:1;color:var(--cor-papel);font-variant-numeric:tabular-nums}
 .fato-num small{font-size:.5em;margin-left:.12em}
 .fato-txt{font-size:13px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(var(--cor-papel-rgb),.72)}
+/* diferenciais em palavras: menores que o ano, com o complemento embaixo, para a faixa caber numa linha */
+.fato-empilha{flex-direction:column;align-items:flex-start;gap:8px}
+.fato-num.fato-palavra{font-size:clamp(28px,2.7vw,44px)}
+@media (max-width:1000px){.fatos{gap:16px}}   /* 901–1000 px: espaço menor entre os itens para a faixa não estourar */
 .fato-sep{flex:none;width:44px;color:var(--cor-mostarda);line-height:0}
 .fato-sep svg{width:100%;height:auto}
 .fatos-faixa{display:none}
@@ -56,27 +60,29 @@ html.anima .hero{height:210vh}
 /* ---------- eventos ---------- */
 .eventos{background:var(--cor-nevoa)}
 .eventos-cab{margin-bottom:clamp(44px,5vw,72px)}
-.portas{display:flex;gap:14px;height:clamp(540px,78vh,780px);container-type:inline-size;--fatia:.372}
+/* três portas; --fatia = largura mínima de uma porta quando outra abre (.8 / (.8 + .8 + 1.35)) */
+.portas{display:flex;gap:14px;height:clamp(540px,78vh,780px);container-type:inline-size;--fatia:.2712}
 .porta{position:relative;flex:1 1 0;min-width:0;border-radius:var(--raio-foto);overflow:hidden;color:var(--cor-papel);transition:flex-grow .9s var(--ease)}
 .porta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.4s var(--ease)}
 /* texto bem no pé do cartão, com o escurecido só na faixa do texto, para a foto aparecer inteira */
-.porta::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(38,14,12,.78) 0%,rgba(38,14,12,.42) 22%,rgba(38,14,12,0) 42%);pointer-events:none}
+.porta::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(38,14,12,.84) 0%,rgba(38,14,12,.6) 26%,rgba(38,14,12,0) 52%);pointer-events:none}
 .porta-texto{position:absolute;z-index:2;left:clamp(20px,2.2vw,36px);right:clamp(20px,2.2vw,36px);bottom:clamp(18px,1.8vw,28px)}
-.porta h3{color:var(--cor-papel);font-size:clamp(30px,2.9vw,48px);line-height:1.04;margin-bottom:10px}
+.porta h3{color:var(--cor-papel);font-size:clamp(28px,2.3vw,40px);line-height:1.04;margin-bottom:10px}
 .porta p{max-width:44ch;color:rgba(var(--cor-papel-rgb),.92);margin-bottom:16px;font-size:clamp(15px,1.05vw,17px)}
 .botao-porta{min-height:34px;padding:0 16px;font-size:10.5px;letter-spacing:.15em}
 .porta-casamentos img{object-position:50% 55%}
 .porta-corporativos img{object-position:48% 50%}
+.porta-celebracoes img{object-position:50% 58%}
 @media (hover:hover) and (min-width:901px){
   .portas:hover .porta{flex-grow:.8}
   .portas .porta:hover,.portas .porta:focus-within{flex-grow:1.35}
   .porta:hover img{transform:scale(1)}
   /* texto travado na largura do cartão no seu menor tamanho (quando o outro abre): nada muda de linha ao abrir ou fechar */
-  .porta-texto{right:auto;width:calc((100cqw - 14px) * var(--fatia) - 2 * clamp(20px,2.2vw,36px))}
-  .porta p{max-width:none;font-size:max(13px,min(17px,calc(((100cqw - 14px) * var(--fatia) - 2 * clamp(20px,2.2vw,36px)) / 23.2)))}
+  .porta-texto{right:auto;width:calc((100cqw - 28px) * var(--fatia) - 2 * clamp(20px,2.2vw,36px))}
+  .porta p{max-width:none;font-size:max(13px,min(16px,calc(((100cqw - 28px) * var(--fatia) - 2 * clamp(20px,2.2vw,36px)) / 18)))}
 }
 @media (hover:hover) and (min-width:901px) and (max-width:1199px){
-  .portas{--fatia:.4286}
+  .portas{--fatia:.3}
   .portas:hover .porta{flex-grow:.9}
   .portas .porta:hover,.portas .porta:focus-within{flex-grow:1.2}
 }
