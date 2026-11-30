@@ -21,7 +21,7 @@ html.com-abertura body{overflow:hidden}
 .hero{position:relative;height:100vh;height:100svh;min-height:600px;background:var(--cor-nevoa)}
 html.anima .hero{height:210vh}
 .hero-palco{position:sticky;top:0;height:100vh;height:100svh;min-height:600px;overflow:hidden;isolation:isolate}
-.hero-nevoa{position:absolute;inset:-40px;z-index:-3;background:url("https://media.dmove.com.br/clients/casa-nos/photos/hero-nevoa.webp") center 70%/cover no-repeat}
+.hero-nevoa{position:absolute;inset:-40px;z-index:-3;background:url("https://media.dmove.com.br/clients/casa-nos/photos/hero-banquete-nevoa.webp") center 70%/cover no-repeat}
 .hero-cena{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
 .hero-cena-m{display:none}
 .janela-ondas{color:var(--cor-mostarda)}
@@ -220,7 +220,7 @@ html.anima .hero-acao{opacity:0;transform:translateY(16px)}
   .so-cel{display:block}
   .nav-logo svg{height:48px}
   .nav.solida .nav-logo svg{height:40px}
-  .hero-nevoa{background-image:url("https://media.dmove.com.br/clients/casa-nos/photos/hero-nevoa-celular.webp")}
+  .hero-nevoa{background-image:url("https://media.dmove.com.br/clients/casa-nos/photos/hero-banquete-nevoa-celular.webp")}
   .hero-cena-d{display:none}
   .hero-cena-m{display:block}
   /* números em faixa corrida: uma linha só */
