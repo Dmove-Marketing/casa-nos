@@ -5,7 +5,7 @@
   "client": "CasaNós",
   "environment": "development",
   "tracking": {
-    "gtm_id": "",
+    "gtm_id": "GTM-TTVRHRZ5",
     "enabled": true
   },
   "whatsapp": {
