@@ -1,0 +1,21 @@
+---
+// Página 404 de verdade. Sem ela, a hospedagem (Cloudflare Pages) trata o site como SPA e devolve a home
+// com status 200 para qualquer endereço que não existe (soft 404: ruim para SEO e confunde auditorias).
+import SiteLayout from '../layouts/SiteLayout.astro';
+import config from '../../config.json';
+
+const title = 'Página não encontrada | CasaNós';
+const description = 'O endereço que você procurou não existe. Volte para a página inicial da CasaNós.';
+---
+<SiteLayout title={title} description={description} canonical={`https://${config.domain}/`} noIndex={true}>
+  <section class="secao blog-lista">
+    <div class="c">
+      <div class="blog-cab">
+        <svg class="onda" viewBox="0 0 70 42" aria-hidden="true"><use href="#onda" /></svg>
+        <h1 class="titulo-secao">Esta página não foi encontrada</h1>
+        <p>O endereço pode ter mudado ou não existe mais. Que tal voltar ao início e conhecer a CasaNós?</p>
+        <p style="margin-top:28px"><a class="botao" href="/">Voltar para o início</a></p>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

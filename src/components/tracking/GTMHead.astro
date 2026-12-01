@@ -5,10 +5,18 @@ interface Props {
 const { gtmId } = Astro.props;
 ---
 
-<!-- Google Tag Manager -->
+<!--
+  Google Tag Manager, com o download adiado: o gtm.js só é baixado na 1ª interação do visitante
+  (rolar, tocar, clicar, digitar, mover o mouse) ou, no máximo, 4 s depois do carregamento.
+  Isso tira ~430 KB de scripts (GTM + Google Ads + Meta) do caminho do LCP no mobile.
+  O dataLayer funciona desde o início: o 'gtm.js' entra na fila agora, como no snippet padrão, e os eventos
+  que a página enviar antes do download (form_start, whatsapp_click…) são processados quando o container chega,
+  na mesma ordem. Para voltar ao padrão (download imediato), troque este bloco pelo snippet oficial do GTM.
+-->
 <script define:vars={{ gtmId }}>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+new Date().getTime(),event:'gtm.js'});var ok=false,ev=['scroll','click','touchstart','keydown','mousemove'];
+function carrega(){if(ok)return;ok=true;ev.forEach(function(e){w.removeEventListener(e,carrega)});
+var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);}
+ev.forEach(function(e){w.addEventListener(e,carrega,{passive:true})});setTimeout(carrega,4000);
 })(window,document,'script','dataLayer',gtmId);</script>
 <!-- End Google Tag Manager -->

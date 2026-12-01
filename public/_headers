@@ -1,0 +1,7 @@
+# Cabeçalhos da hospedagem (Cloudflare Pages). Os arquivos de /_astro têm hash no nome:
+# quando mudam, o nome muda, então podem ficar em cache por 1 ano sem revalidar.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/images/*
+  Cache-Control: public, max-age=2592000

@@ -4,7 +4,7 @@ import config from '../../config.json';
 import { getPosts } from '../lib/blog';
 
 // Páginas que não entram no sitemap (ex.: bio do Instagram, que é só um atalho de links e tem noindex).
-const EXCLUIR = ['/bio/'];
+const EXCLUIR = ['/bio/', '/404/'];
 
 export function GET() {
   const dominio = (config.domain || '').trim();
