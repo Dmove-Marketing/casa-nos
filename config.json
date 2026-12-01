@@ -22,6 +22,13 @@
       "webhooks": [
         "https://server3n8n.dmove.com.br/webhook/casa-nos"
       ]
+    },
+    "site-form": {
+      "id": "lead-form-site",
+      "preset": "geral",
+      "webhooks": [
+        "https://server3n8n.dmove.com.br/webhook/casa-nos-site"
+      ]
     }
   },
   "media": {

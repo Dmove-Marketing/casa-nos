@@ -48,6 +48,7 @@ const jsonLd = {
   favicon={`${photos}/favicon.webp`}
   faviconSvg={`${photos}/favicon.svg`}
   appleTouchIcon={`${photos}/apple-touch-icon.webp`}
+  whatsAppSubmitUrl={config.forms['site-form'].webhooks[0]}
 >
   <Fragment slot="head">
     <meta name="theme-color" content="#F4ECE1" />
@@ -340,7 +341,7 @@ const jsonLd = {
           <p data-revela>Preencha o formulário <br class="m">para receber nosso&nbsp;contato</p>
         </div>
         <div class="contato-form" data-revela>
-          <LeadForm formId="lead-form-site" preset="geral" variant="grade" idPrefix="form-field-" placeholders={ph} />
+          <LeadForm formId="lead-form-site" preset="geral" variant="grade" idPrefix="form-field-" placeholders={ph} webhook={config.forms['site-form'].webhooks[0]} />
         </div>
       </div>
     </section>

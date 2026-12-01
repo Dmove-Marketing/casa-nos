@@ -35,6 +35,8 @@ interface Props {
   whatsAppShowEmpresaField?: boolean;
   /** Oculta o widget de WhatsApp (ex.: home de triagem, que só roteia) */
   hideWhatsApp?: boolean;
+  /** Webhook do popup WhatsApp; padrão: o das LPs. As páginas do site usam config.forms.site-form */
+  whatsAppSubmitUrl?: string;
   /** Favicon (PNG/WebP). Padrão: /images/icone.png */
   favicon?: string;
   /** Favicon SVG opcional (navegadores atuais; o `favicon` fica de reserva) */
@@ -55,6 +57,7 @@ const {
   whatsAppMessage,
   whatsAppShowEmpresaField = false,
   hideWhatsApp = false,
+  whatsAppSubmitUrl,
   favicon = '/images/icone.png',
   faviconSvg,
   appleTouchIcon,
@@ -129,7 +132,7 @@ const defaultJsonLd = {
     <slot />
 
     <!-- WhatsApp Flutuante — configurar em config.json > whatsapp -->
-    {!hideWhatsApp && <WhatsAppWidget showEmpresaField={whatsAppShowEmpresaField} />}
+    {!hideWhatsApp && <WhatsAppWidget showEmpresaField={whatsAppShowEmpresaField} {...(whatsAppSubmitUrl ? { submitUrl: whatsAppSubmitUrl } : {})} />}
 
     <!-- Scripts adicionais -->
     <slot name="scripts" />
