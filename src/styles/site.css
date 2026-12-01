@@ -188,7 +188,7 @@ ul{padding:0}
 .campo .opcional{text-transform:none;letter-spacing:0;font-weight:400}
 .form .campo select{width:100%;font:inherit;font-weight:400;font-size:16px;color:var(--cor-texto);background:#fff;border:1px solid var(--cor-borda);border-radius:var(--raio);padding:10px 40px 10px 14px;min-height:46px;cursor:pointer;-webkit-appearance:none;appearance:none;transition:border-color .3s var(--ease)}
 .form .campo select:focus{outline:none;border-color:var(--cor-mostarda)}
-.form .campo select:invalid{color:#A6A197}
+.form .campo select:invalid{color:#767166}
 .form .campo select option{color:var(--cor-texto)}
 .form .campo-select{position:relative}
 .form .campo-select::after{content:"";position:absolute;right:17px;bottom:19px;width:7px;height:7px;border-right:1.5px solid var(--cor-rubi);border-bottom:1.5px solid var(--cor-rubi);transform:rotate(45deg);pointer-events:none}

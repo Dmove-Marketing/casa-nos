@@ -178,7 +178,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function mostrar(i) {
     atual = (i + fotos.length) % fotos.length;
     var img = fotos[atual].querySelector('img');
-    lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt;
+    lbImg.src = img.getAttribute('src');   /* arquivo original, não a versão reduzida do srcset */ lbImg.alt = img.alt;
     lbCont.textContent = doisDig(atual + 1) + ' / ' + doisDig(fotos.length);
   }
   function abrirLb(i) { origemFoco = document.activeElement; mostrar(i); lb.classList.add('aberto'); lb.setAttribute('aria-hidden', 'false'); if (lenis) lenis.stop(); lb.querySelector('.lb-fechar').focus(); }

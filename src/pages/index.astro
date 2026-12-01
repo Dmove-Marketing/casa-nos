@@ -7,6 +7,7 @@ import SiteHeader from '../components/site/SiteHeader.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
 import LeadForm from '../components/LeadForm.astro';
 import config from '../../config.json';
+import { srcsetFoto } from '../lib/cdn';
 import '../styles/site.css';
 import '../styles/home.css';
 
@@ -122,7 +123,7 @@ const jsonLd = {
           </ul>
         </div>
         <div class="sobre-midia">
-          <div class="sobre-foto" data-revela><img src={`${photos}/sobre-alameda.webp`} width="2000" height="1125" alt="Alameda de pedra com postes de luz e palmeiras ao fim da tarde, entre o lago e o gramado da CasaNós" loading="lazy" decoding="async" data-paralaxe="-8"></div>
+          <div class="sobre-foto" data-revela><img src={`${photos}/sobre-alameda.webp`} srcset={srcsetFoto(`${photos}/sobre-alameda.webp`, 2000, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 56vw" width="2000" height="1125" alt="Alameda de pedra com postes de luz e palmeiras ao fim da tarde, entre o lago e o gramado da CasaNós" loading="lazy" decoding="async" data-paralaxe="-8"></div>
         </div>
       </div>
     </section>
@@ -136,7 +137,7 @@ const jsonLd = {
         </div>
         <div class="portas">
           <article class="porta porta-casamentos" data-revela>
-            <img src={`${photos}/evento-casamentos.webp`} width="1400" height="2488" alt="Cerimônia de casamento à beira do lago, com o coreto ao fundo e os convidados dos dois lados do caminho" loading="lazy" decoding="async">
+            <img src={`${photos}/evento-casamentos.webp`} srcset={srcsetFoto(`${photos}/evento-casamentos.webp`, 1152, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 46vw" width="1152" height="2048" alt="Cerimônia de casamento à beira do lago, com o coreto ao fundo e os convidados dos dois lados do caminho" loading="lazy" decoding="async">
             <div class="porta-texto">
               <h3>Casamentos</h3>
               <p>Um espaço com história, cercado pela natureza, para celebrar o amor de&nbsp;forma&nbsp;intimista.</p>
@@ -144,7 +145,7 @@ const jsonLd = {
             </div>
           </article>
           <article class="porta porta-corporativos" data-revela>
-            <img src={`${photos}/evento-corporativos.webp`} width="2400" height="1351" alt="Bate-papo corporativo no salão climatizado, com a plateia nas cadeiras e o jardim visível pelas portas de vidro" loading="lazy" decoding="async">
+            <img src={`${photos}/evento-corporativos.webp`} srcset={srcsetFoto(`${photos}/evento-corporativos.webp`, 2048, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 46vw" width="2048" height="1153" alt="Bate-papo corporativo no salão climatizado, com a plateia nas cadeiras e o jardim visível pelas portas de vidro" loading="lazy" decoding="async">
             <div class="porta-texto">
               <h3>Eventos <br class="d">corporativos</h3>
               <p>Ambientes para receber encontros estratégicos, treinamentos, palestras, imersões e celebrações corporativas em meio à&nbsp;natureza.</p>
@@ -152,7 +153,7 @@ const jsonLd = {
             </div>
           </article>
           <article class="porta porta-celebracoes" data-revela>
-            <img src={`${photos}/celebracoes.webp`} width="1086" height="1448" alt="Mesa de bolo decorada com flores, balões e doces diante de um painel de jardim florido" loading="lazy" decoding="async">
+            <img src={`${photos}/celebracoes.webp`} srcset={srcsetFoto(`${photos}/celebracoes.webp`, 1086, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 46vw" width="1086" height="1448" alt="Mesa de bolo decorada com flores, balões e doces diante de um painel de jardim florido" loading="lazy" decoding="async">
             <div class="porta-texto">
               <h3>Celebrações</h3>
               <p>Ambientes acolhedores para celebrar bodas, batizados e momentos especiais ao lado de pessoas importantes.</p>
@@ -176,49 +177,49 @@ const jsonLd = {
         <div class="pilha">
           <article class="amb">
             <div class="amb-cartao">
-              <div class="amb-foto"><img src={`${photos}/ambiente-jardim.webp`} width="1600" height="900" alt="Jardim com gramado, árvores e corredor de cerimônia montado" loading="lazy" decoding="async"></div>
+              <div class="amb-foto"><img src={`${photos}/ambiente-jardim.webp`} srcset={srcsetFoto(`${photos}/ambiente-jardim.webp`, 1600, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 55vw" width="1600" height="900" alt="Jardim com gramado, árvores e corredor de cerimônia montado" loading="lazy" decoding="async"></div>
               <div class="amb-texto"><span class="amb-num">01<small>/07</small></span><h3>Jardim</h3><p>Área verde com paisagismo natural e árvores que compõem a paisagem da propriedade.</p></div>
               <div class="amb-sombra" aria-hidden="true"></div>
             </div>
           </article>
           <article class="amb">
             <div class="amb-cartao">
-              <div class="amb-foto"><img src={`${photos}/ambiente-lago-coreto.webp`} width="1200" height="2133" alt="Caminho de pedras entre duas árvores que leva à passarela e ao coreto sobre o lago" loading="lazy" decoding="async" style="object-position:50% 55%"></div>
+              <div class="amb-foto"><img src={`${photos}/ambiente-lago-coreto.webp`} srcset={srcsetFoto(`${photos}/ambiente-lago-coreto.webp`, 1152, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 55vw" width="1152" height="2048" alt="Caminho de pedras entre duas árvores que leva à passarela e ao coreto sobre o lago" loading="lazy" decoding="async" style="object-position:50% 55%"></div>
               <div class="amb-texto"><span class="amb-num">02<small>/07</small></span><h3>Lago e coreto</h3><p>Lago integrado à paisagem, com coreto que acrescenta personalidade ao ambiente.</p></div>
               <div class="amb-sombra" aria-hidden="true"></div>
             </div>
           </article>
           <article class="amb">
             <div class="amb-cartao">
-              <div class="amb-foto"><img src={`${photos}/ambiente-pergolado-capela.webp`} width="900" height="1600" alt="Pergolado com flores e a capela amarela entre as palmeiras" loading="lazy" decoding="async" style="object-position:50% 38%"></div>
+              <div class="amb-foto"><img src={`${photos}/ambiente-pergolado-capela.webp`} srcset={srcsetFoto(`${photos}/ambiente-pergolado-capela.webp`, 900, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 55vw" width="900" height="1600" alt="Pergolado com flores e a capela amarela entre as palmeiras" loading="lazy" decoding="async" style="object-position:50% 38%"></div>
               <div class="amb-texto"><span class="amb-num">03<small>/07</small></span><h3>Pergolado e capela</h3><p>Ambientes acolhedores, em conexão com a história e a atmosfera da propriedade.</p></div>
               <div class="amb-sombra" aria-hidden="true"></div>
             </div>
           </article>
           <article class="amb">
             <div class="amb-cartao">
-              <div class="amb-foto"><img src={`${photos}/ambiente-salao.webp`} width="900" height="1600" alt="Salão climatizado com mesa posta, madeira e janelas para o jardim" loading="lazy" decoding="async" style="object-position:50% 58%"></div>
+              <div class="amb-foto"><img src={`${photos}/ambiente-salao.webp`} srcset={srcsetFoto(`${photos}/ambiente-salao.webp`, 900, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 55vw" width="900" height="1600" alt="Salão climatizado com mesa posta, madeira e janelas para o jardim" loading="lazy" decoding="async" style="object-position:50% 58%"></div>
               <div class="amb-texto"><span class="amb-num">04<small>/07</small></span><h3>Salão climatizado</h3><p>Ambiente interno climatizado e integrado às áreas externas, com capacidade para até 100&nbsp;convidados sentados.</p></div>
               <div class="amb-sombra" aria-hidden="true"></div>
             </div>
           </article>
           <article class="amb">
             <div class="amb-cartao">
-              <div class="amb-foto"><img src={`${photos}/ambiente-area-externa.webp`} width="1600" height="900" alt="Varanda coberta da casa com mesa posta e flores" loading="lazy" decoding="async"></div>
+              <div class="amb-foto"><img src={`${photos}/ambiente-area-externa.webp`} srcset={srcsetFoto(`${photos}/ambiente-area-externa.webp`, 1600, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 55vw" width="1600" height="900" alt="Varanda coberta da casa com mesa posta e flores" loading="lazy" decoding="async"></div>
               <div class="amb-texto"><span class="amb-num">05<small>/07</small></span><h3>Área externa coberta</h3><p>200&nbsp;m² de área coberta para ampliar as possibilidades de recepção, convivência e integração.</p></div>
               <div class="amb-sombra" aria-hidden="true"></div>
             </div>
           </article>
           <article class="amb">
             <div class="amb-cartao">
-              <div class="amb-foto"><img src={`${photos}/ambiente-piscina.webp`} width="1600" height="900" alt="Piscina ao ar livre cercada por árvores e balaustrada" loading="lazy" decoding="async"></div>
+              <div class="amb-foto"><img src={`${photos}/ambiente-piscina.webp`} srcset={srcsetFoto(`${photos}/ambiente-piscina.webp`, 1600, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 55vw" width="1600" height="900" alt="Piscina ao ar livre cercada por árvores e balaustrada" loading="lazy" decoding="async"></div>
               <div class="amb-texto"><span class="amb-num">06<small>/07</small></span><h3>Piscina</h3><p>Ambiente ao ar livre que pode receber lounges, pista de dança e diferentes configurações de evento.</p></div>
               <div class="amb-sombra" aria-hidden="true"></div>
             </div>
           </article>
           <article class="amb">
             <div class="amb-cartao">
-              <div class="amb-foto"><img src={`${photos}/galeria-12.webp`} width="1200" height="2131" alt="Fire pit aceso entre as árvores, com cadeiras ao redor e caminho de pedriscos" loading="lazy" decoding="async" style="object-position:50% 62%"></div>
+              <div class="amb-foto"><img src={`${photos}/galeria-12.webp`} srcset={srcsetFoto(`${photos}/galeria-12.webp`, 1153, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 55vw" width="1153" height="2048" alt="Fire pit aceso entre as árvores, com cadeiras ao redor e caminho de pedriscos" loading="lazy" decoding="async" style="object-position:50% 62%"></div>
               <div class="amb-texto"><span class="amb-num">07<small>/07</small></span><h3>Fire pit</h3><p>Um ambiente acolhedor para reunir pessoas, compartilhar momentos e celebrar boas histórias.</p></div>
             </div>
           </article>
@@ -244,20 +245,20 @@ const jsonLd = {
         </div>
         <div class="gastro-galeria">
           <div class="gastro-fotos">
-            <figure class="ativa"><img src={`${photos}/gastronomia-chef.webp`} width="1000" height="1333" alt="Chef Lucas Vieira finalizando um prato" loading="lazy" decoding="async" style="object-position:50% 3%"><figcaption>Chef Lucas Vieira</figcaption></figure>
-            <figure><img src={`${photos}/gastronomia-03.webp`} width="1400" height="788" alt="Entradas servidas em pratos de cerâmica" loading="lazy" decoding="async"></figure>
-            <figure><img src={`${photos}/gastronomia-02.webp`} width="900" height="1600" alt="Mesa posta com pães, frutas e flores brancas" loading="lazy" decoding="async" style="object-position:50% 58%"></figure>
-            <figure><img src={`${photos}/gastronomia-01.webp`} width="1400" height="788" alt="Panela de paella com legumes" loading="lazy" decoding="async"></figure>
-            <figure><img src={`${photos}/gastronomia-05.webp`} width="1400" height="788" alt="Mesa de frios, pães e flores" loading="lazy" decoding="async"></figure>
-            <figure><img src={`${photos}/gastronomia-04.webp`} width="1400" height="788" alt="Paella de frutos do mar" loading="lazy" decoding="async"></figure>
+            <figure class="ativa"><img src={`${photos}/gastronomia-chef.webp`} srcset={srcsetFoto(`${photos}/gastronomia-chef.webp`, 1058, [480, 800, 1200])} sizes="(max-width: 900px) 72vw, 40vw" width="1058" height="1487" alt="Chef Lucas Vieira finalizando um prato" loading="lazy" decoding="async" style="object-position:50% 3%"><figcaption>Chef Lucas Vieira</figcaption></figure>
+            <figure><img src={`${photos}/gastronomia-03.webp`} srcset={srcsetFoto(`${photos}/gastronomia-03.webp`, 1400, [480, 800, 1200])} sizes="(max-width: 900px) 72vw, 40vw" width="1400" height="788" alt="Entradas servidas em pratos de cerâmica" loading="lazy" decoding="async"></figure>
+            <figure><img src={`${photos}/gastronomia-02.webp`} srcset={srcsetFoto(`${photos}/gastronomia-02.webp`, 900, [480, 800, 1200])} sizes="(max-width: 900px) 72vw, 40vw" width="900" height="1600" alt="Mesa posta com pães, frutas e flores brancas" loading="lazy" decoding="async" style="object-position:50% 58%"></figure>
+            <figure><img src={`${photos}/gastronomia-01.webp`} srcset={srcsetFoto(`${photos}/gastronomia-01.webp`, 1400, [480, 800, 1200])} sizes="(max-width: 900px) 72vw, 40vw" width="1400" height="788" alt="Panela de paella com legumes" loading="lazy" decoding="async"></figure>
+            <figure><img src={`${photos}/gastronomia-05.webp`} srcset={srcsetFoto(`${photos}/gastronomia-05.webp`, 1400, [480, 800, 1200])} sizes="(max-width: 900px) 72vw, 40vw" width="1400" height="788" alt="Mesa de frios, pães e flores" loading="lazy" decoding="async"></figure>
+            <figure><img src={`${photos}/gastronomia-04.webp`} srcset={srcsetFoto(`${photos}/gastronomia-04.webp`, 1400, [480, 800, 1200])} sizes="(max-width: 900px) 72vw, 40vw" width="1400" height="788" alt="Paella de frutos do mar" loading="lazy" decoding="async"></figure>
           </div>
-          <div class="gastro-miniaturas" aria-label="Escolha uma foto da gastronomia">
-            <button type="button" aria-current="true" aria-label="Foto 1: Chef Lucas Vieira"><img src={`${photos}/gastronomia-chef.webp`} alt="" loading="lazy" decoding="async" style="object-position:50% 3%"></button>
-            <button type="button" aria-current="false" aria-label="Foto 2: entradas"><img src={`${photos}/gastronomia-03.webp`} alt="" loading="lazy" decoding="async"></button>
-            <button type="button" aria-current="false" aria-label="Foto 3: mesa posta"><img src={`${photos}/gastronomia-02.webp`} alt="" loading="lazy" decoding="async" style="object-position:50% 58%"></button>
-            <button type="button" aria-current="false" aria-label="Foto 4: paella com legumes"><img src={`${photos}/gastronomia-01.webp`} alt="" loading="lazy" decoding="async"></button>
-            <button type="button" aria-current="false" aria-label="Foto 5: mesa de frios"><img src={`${photos}/gastronomia-05.webp`} alt="" loading="lazy" decoding="async"></button>
-            <button type="button" aria-current="false" aria-label="Foto 6: paella de frutos do mar"><img src={`${photos}/gastronomia-04.webp`} alt="" loading="lazy" decoding="async"></button>
+          <div class="gastro-miniaturas" role="group" aria-label="Escolha uma foto da gastronomia">
+            <button type="button" aria-current="true" aria-label="Foto 1: Chef Lucas Vieira"><img src={`${photos}/gastronomia-chef.webp`} srcset={srcsetFoto(`${photos}/gastronomia-chef.webp`, 1058, [160, 320])} sizes="120px" alt="" loading="lazy" decoding="async" style="object-position:50% 3%"></button>
+            <button type="button" aria-current="false" aria-label="Foto 2: entradas"><img src={`${photos}/gastronomia-03.webp`} srcset={srcsetFoto(`${photos}/gastronomia-03.webp`, 1400, [160, 320])} sizes="120px" alt="" loading="lazy" decoding="async"></button>
+            <button type="button" aria-current="false" aria-label="Foto 3: mesa posta"><img src={`${photos}/gastronomia-02.webp`} srcset={srcsetFoto(`${photos}/gastronomia-02.webp`, 900, [160, 320])} sizes="120px" alt="" loading="lazy" decoding="async" style="object-position:50% 58%"></button>
+            <button type="button" aria-current="false" aria-label="Foto 4: paella com legumes"><img src={`${photos}/gastronomia-01.webp`} srcset={srcsetFoto(`${photos}/gastronomia-01.webp`, 1400, [160, 320])} sizes="120px" alt="" loading="lazy" decoding="async"></button>
+            <button type="button" aria-current="false" aria-label="Foto 5: mesa de frios"><img src={`${photos}/gastronomia-05.webp`} srcset={srcsetFoto(`${photos}/gastronomia-05.webp`, 1400, [160, 320])} sizes="120px" alt="" loading="lazy" decoding="async"></button>
+            <button type="button" aria-current="false" aria-label="Foto 6: paella de frutos do mar"><img src={`${photos}/gastronomia-04.webp`} srcset={srcsetFoto(`${photos}/gastronomia-04.webp`, 1400, [160, 320])} sizes="120px" alt="" loading="lazy" decoding="async"></button>
           </div>
           <div class="gastro-controles">
             <div class="gastro-barra" aria-hidden="true"><span></span></div>
@@ -275,7 +276,7 @@ const jsonLd = {
       <div class="c">
         <h2 class="titulo-secao centro" data-revela>Nossa história é feita <br>de encontros e&nbsp;fé</h2>
         <div class="manifesto-grade">
-          <div class="manifesto-foto" data-revela><img src={`${photos}/manifesto-bruno-mariana.webp`} width="1400" height="2489" alt="Bruno e Mariana dançando no corredor da cerimônia, entre as cadeiras e as luzes, no dia do casamento" loading="lazy" decoding="async" data-paralaxe="-12" style="object-position:50% 100%"></div>
+          <div class="manifesto-foto" data-revela><img src={`${photos}/manifesto-bruno-mariana.webp`} srcset={srcsetFoto(`${photos}/manifesto-bruno-mariana.webp`, 1152, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 40vw" width="1152" height="2048" alt="Bruno e Mariana dançando no corredor da cerimônia, entre as cadeiras e as luzes, no dia do casamento" loading="lazy" decoding="async" data-paralaxe="-12" style="object-position:50% 100%"></div>
           <div class="manifesto-texto">
             <p class="so-desk" data-palavras>A CasaNós nasceu do encontro entre Bruno e Mariana e de uma fé compartilhada: a de que os laços que construímos e as pessoas que recebemos são presentes que merecem ser celebrados. Dessa crença vem o desejo de aproximar pessoas e fazer de cada recepção um gesto de carinho e acolhimento.</p>
             <p class="so-cel manifesto-cel">A CasaNós nasceu do encontro <br>entre Bruno e Mariana e de uma <br>fé compartilhada: a de que os laços <br>que construímos e as pessoas <br>que recebemos são presentes <br>que merecem ser celebrados.</p>
@@ -298,16 +299,16 @@ const jsonLd = {
         </div>
         <div class="galeria-palco">
           <div class="mosaico" id="mosaico">
-            <button type="button" class="ga-a" data-indice="0"><img src={`${photos}/galeria-11.webp`} width="2000" height="1124" alt="Aula de yoga ao pôr do sol no gramado à beira do lago, diante do coreto" loading="lazy" decoding="async" style="object-position:50% 62%"></button>
-            <button type="button" class="ga-b" data-indice="1"><img src={`${photos}/noivos-bruno-mariana.webp`} width="1368" height="2416" alt="Bruno e Mariana, fundadores da CasaNós, abraçados no dia do casamento à beira do lago" loading="lazy" decoding="async" style="object-position:50% 22%"></button>
-            <button type="button" class="ga-c" data-indice="2"><img src={`${photos}/ambiente-salao.webp`} width="900" height="1600" alt="Salão climatizado com mesa posta e portas abertas para o jardim" loading="lazy" decoding="async" style="object-position:50% 62%"></button>
-            <button type="button" class="ga-e" data-indice="3"><img src={`${photos}/galeria_04.webp`} width="1280" height="720" alt="Pérgola com buganvílias ao longo da casa amarela, com o logo da CasaNós na fachada" loading="lazy" decoding="async"></button>
-            <button type="button" class="ga-d" data-indice="4"><img src={`${photos}/galeria_05.webp`} width="1280" height="720" alt="Construção térrea amarela com pérgola florida sob uma grande árvore" loading="lazy" decoding="async"></button>
-            <button type="button" class="ga-m" data-indice="5"><img src={`${photos}/galeria-01.webp`} width="1400" height="785" alt="Cerimônia montada à beira do lago, com arco de flores e o coreto ao fundo" loading="lazy" decoding="async"></button>
-            <button type="button" class="ga-f" data-indice="6"><img src={`${photos}/galeria-12.webp`} width="1200" height="2131" alt="Jardim entre as árvores com cadeiras em volta de uma fogueira e caminho de pedriscos" loading="lazy" decoding="async" style="object-position:50% 58%"></button>
-            <button type="button" class="ga-g" data-indice="7"><img src={`${photos}/galeria-10.webp`} width="2000" height="1316" alt="Salão climatizado montado em formato auditório, com tela de projeção e portas de vidro para o jardim" loading="lazy" decoding="async"></button>
-            <button type="button" class="ga-i" data-indice="8"><img src={`${photos}/galeria_02.webp`} width="1280" height="720" alt="Banheiro com bancada de madeira, cubas de cerâmica e espelhos redondos pendurados" loading="lazy" decoding="async"></button>
-            <button type="button" class="ga-h" data-indice="9"><img src={`${photos}/galeria_03.webp`} width="1280" height="720" alt="Área externa coberta com toldos de lona, ao lado da casa amarela da CasaNós" loading="lazy" decoding="async"></button>
+            <button type="button" class="ga-a" data-indice="0"><img src={`${photos}/galeria-11.webp`} srcset={srcsetFoto(`${photos}/galeria-11.webp`, 2000, [480, 800])} sizes="(max-width: 900px) 50vw, 40vw" width="2000" height="1124" alt="Aula de yoga ao pôr do sol no gramado à beira do lago, diante do coreto" loading="lazy" decoding="async" style="object-position:50% 62%"></button>
+            <button type="button" class="ga-b" data-indice="1"><img src={`${photos}/noivos-bruno-mariana.webp`} srcset={srcsetFoto(`${photos}/noivos-bruno-mariana.webp`, 1160, [480, 800])} sizes="(max-width: 900px) 50vw, 26vw" width="1160" height="2048" alt="Bruno e Mariana, fundadores da CasaNós, abraçados no dia do casamento à beira do lago" loading="lazy" decoding="async" style="object-position:50% 22%"></button>
+            <button type="button" class="ga-c" data-indice="2"><img src={`${photos}/ambiente-salao.webp`} srcset={srcsetFoto(`${photos}/ambiente-salao.webp`, 900, [480, 800])} sizes="(max-width: 900px) 50vw, 26vw" width="900" height="1600" alt="Salão climatizado com mesa posta e portas abertas para o jardim" loading="lazy" decoding="async" style="object-position:50% 62%"></button>
+            <button type="button" class="ga-e" data-indice="3"><img src={`${photos}/galeria_04.webp`} srcset={srcsetFoto(`${photos}/galeria_04.webp`, 1280, [480, 800])} sizes="(max-width: 900px) 50vw, 26vw" width="1280" height="720" alt="Pérgola com buganvílias ao longo da casa amarela, com o logo da CasaNós na fachada" loading="lazy" decoding="async"></button>
+            <button type="button" class="ga-d" data-indice="4"><img src={`${photos}/galeria_05.webp`} srcset={srcsetFoto(`${photos}/galeria_05.webp`, 1280, [480, 800])} sizes="(max-width: 900px) 50vw, 26vw" width="1280" height="720" alt="Construção térrea amarela com pérgola florida sob uma grande árvore" loading="lazy" decoding="async"></button>
+            <button type="button" class="ga-m" data-indice="5"><img src={`${photos}/galeria-01.webp`} srcset={srcsetFoto(`${photos}/galeria-01.webp`, 1400, [800, 1200, 1600])} sizes="100vw" width="1400" height="785" alt="Cerimônia montada à beira do lago, com arco de flores e o coreto ao fundo" loading="lazy" decoding="async"></button>
+            <button type="button" class="ga-f" data-indice="6"><img src={`${photos}/galeria-12.webp`} srcset={srcsetFoto(`${photos}/galeria-12.webp`, 1153, [480, 800])} sizes="(max-width: 900px) 50vw, 26vw" width="1153" height="2048" alt="Jardim entre as árvores com cadeiras em volta de uma fogueira e caminho de pedriscos" loading="lazy" decoding="async" style="object-position:50% 58%"></button>
+            <button type="button" class="ga-g" data-indice="7"><img src={`${photos}/galeria-10.webp`} srcset={srcsetFoto(`${photos}/galeria-10.webp`, 2000, [480, 800])} sizes="(max-width: 900px) 100vw, 40vw" width="2000" height="1316" alt="Salão climatizado montado em formato auditório, com tela de projeção e portas de vidro para o jardim" loading="lazy" decoding="async"></button>
+            <button type="button" class="ga-i" data-indice="8"><img src={`${photos}/galeria_02.webp`} srcset={srcsetFoto(`${photos}/galeria_02.webp`, 1280, [480, 800])} sizes="(max-width: 900px) 50vw, 26vw" width="1280" height="720" alt="Banheiro com bancada de madeira, cubas de cerâmica e espelhos redondos pendurados" loading="lazy" decoding="async"></button>
+            <button type="button" class="ga-h" data-indice="9"><img src={`${photos}/galeria_03.webp`} srcset={srcsetFoto(`${photos}/galeria_03.webp`, 1280, [480, 800])} sizes="(max-width: 900px) 50vw, 40vw" width="1280" height="720" alt="Área externa coberta com toldos de lona, ao lado da casa amarela da CasaNós" loading="lazy" decoding="async"></button>
           </div>
           <p class="galeria-dica">Clique nas fotos para ampliar</p>
         </div>
@@ -327,7 +328,7 @@ const jsonLd = {
           <div data-revela><a class="botao" href="#contato">Agende sua visita<svg aria-hidden="true"><use href="#seta-dir"/></svg></a></div>
         </div>
         <div class="local-midia">
-          <div class="local-foto" data-revela><img src={`${photos}/localizacao-portao.webp`} width="1600" height="900" alt="Portão de entrada da CasaNós, com a placa do número 500" loading="lazy" decoding="async"></div>
+          <div class="local-foto" data-revela><img src={`${photos}/localizacao-portao.webp`} srcset={srcsetFoto(`${photos}/localizacao-portao.webp`, 1673, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 55vw" width="1673" height="940" alt="Portão de entrada da CasaNós, com a placa do número 500" loading="lazy" decoding="async"></div>
         </div>
       </div>
     </section>

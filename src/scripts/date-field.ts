@@ -15,12 +15,14 @@ export function initDateFields() {
       el.value = d.length > 4 ? `${d.slice(0, 2)}/${d.slice(2, 4)}/${d.slice(4)}` : d.length > 2 ? `${d.slice(0, 2)}/${d.slice(2)}` : d;
     });
 
-    flatpickr(el, {
+    const fp = flatpickr(el, {
       locale: Portuguese,
       dateFormat: 'd/m/Y',
       minDate: 'today',
       allowInput: true,
       disableMobile: false, // no celular usa o seletor nativo; o flatpickr mantém o valor em d/m/Y
     });
+    // o flatpickr põe tabindex="1" no campo nativo do celular, o que quebra a ordem do teclado
+    fp.mobileInput?.removeAttribute('tabindex');
   });
 }

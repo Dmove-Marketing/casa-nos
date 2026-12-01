@@ -29,7 +29,7 @@
 /* ---------- Post ---------- */
 .post__grade{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(36px,5vw,80px);align-items:start}
 .post__trilha{margin-bottom:18px;font-size:11.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--cor-texto-suave)}
-.post__trilha a{color:var(--cor-rubi);text-decoration:none}
+.post__trilha a{color:var(--cor-rubi);text-decoration:underline;text-underline-offset:3px}   /* sublinhado: o link não pode se distinguir só pela cor */
 .post__trilha a:hover{text-decoration:underline}
 .post__titulo{font-size:clamp(32px,3.4vw,52px);line-height:1.08}
 .post__data{margin:16px 0 28px;font-size:14px;color:var(--cor-texto-suave)}

@@ -131,7 +131,7 @@ p{color:inherit}
 .campo textarea::placeholder{color:#A6A197}
 .campo textarea:hover{border-color:#CBBBA3}
 .campo textarea:focus{outline:none;border-color:var(--cor-rubi);box-shadow:0 0 0 3px rgba(136,36,36,.12)}
-.campo select:invalid{color:#A6A197}
+.campo select:invalid{color:#767166}
 .campo select option{color:var(--cor-texto)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
 .form-error{display:none;grid-column:1/-1;margin:8px 0 0;font-size:13px;color:#b3261e}

@@ -101,8 +101,8 @@ html.anima .hero{height:210vh}
 .amb-foto{position:relative;overflow:hidden;min-height:320px}
 .amb-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .amb-texto{display:flex;flex-direction:column;justify-content:center;padding:clamp(32px,4.4vw,72px)}
-.amb-num{font-family:var(--fonte-titulo);font-weight:300;font-size:clamp(44px,4.4vw,72px);line-height:1;color:var(--cor-mostarda);margin-bottom:26px}
-.amb-num small{font-size:.32em;color:var(--cor-texto-suave);margin-left:.4em;letter-spacing:.08em}
+.amb-num{font-family:var(--fonte-titulo);font-weight:300;font-size:clamp(44px,4.4vw,72px);line-height:1;color:#B07A00;margin-bottom:26px}   /* mostarda escurecida: contraste 3,2:1 sobre a névoa (era 2,2) */
+.amb-num small{font-size:.32em;color:#66655E;margin-left:.4em;letter-spacing:.08em}
 .amb h3{font-size:var(--t-cartao);line-height:1.1;margin-bottom:18px}
 .amb p{max-width:38ch;font-size:clamp(16px,1.25vw,18px)}
 .amb-sombra{position:absolute;inset:0;background:#1d1412;opacity:0;pointer-events:none}
