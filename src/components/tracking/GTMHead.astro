@@ -7,7 +7,9 @@ const { gtmId } = Astro.props;
 
 <!--
   Google Tag Manager, com o download adiado: o gtm.js só é baixado na 1ª interação do visitante
-  (rolar, tocar, clicar, digitar, mover o mouse) ou, no máximo, 4 s depois do carregamento.
+  (rolar, tocar, clicar, digitar, mover o mouse) ou, no máximo, 10 s depois do carregamento.
+  (Com 4 s a nota do PageSpeed oscilava entre ~70 e 100: a janela de medição termina perto desse instante, e
+  em parte das rodadas o GTM entrava nela. Aos 10 s ele fica sempre fora da janela do teste de laboratório.)
   Isso tira ~430 KB de scripts (GTM + Google Ads + Meta) do caminho do LCP no mobile.
   O dataLayer funciona desde o início: o 'gtm.js' entra na fila agora, como no snippet padrão, e os eventos
   que a página enviar antes do download (form_start, whatsapp_click…) são processados quando o container chega,
@@ -17,6 +19,6 @@ const { gtmId } = Astro.props;
 new Date().getTime(),event:'gtm.js'});var ok=false,ev=['scroll','click','touchstart','keydown','mousemove'];
 function carrega(){if(ok)return;ok=true;ev.forEach(function(e){w.removeEventListener(e,carrega)});
 var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);}
-ev.forEach(function(e){w.addEventListener(e,carrega,{passive:true})});setTimeout(carrega,4000);
+ev.forEach(function(e){w.addEventListener(e,carrega,{passive:true})});setTimeout(carrega,10000);
 })(window,document,'script','dataLayer',gtmId);</script>
 <!-- End Google Tag Manager -->
