@@ -1,4 +1,5 @@
-// Interações do design da LP /casamentos (rolagem suave, galeria, espaços, gastronomia, lightbox).
+// Interações das LPs /casamentos e /eventos-corporativos (rolagem suave, galeria, espaços, gastronomia, lightbox).
+// A seção "espaços" existe só em /casamentos.
 // O envio dos formulários fica em forms.ts; o popup de WhatsApp é o do template.
 import Lenis from 'lenis';
 
@@ -71,7 +72,7 @@ document.addEventListener('DOMContentLoaded',function(){
     var max=listaEsp.scrollWidth-listaEsp.clientWidth, p=max>0?listaEsp.scrollLeft/max:0;
     barraEsp.style.setProperty('--p',(1/nEsp+p*(1-1/nEsp)).toFixed(3));
   }
-  listaEsp.addEventListener('scroll',progressoEsp,{passive:true});progressoEsp();
+  if(listaEsp){listaEsp.addEventListener('scroll',progressoEsp,{passive:true});progressoEsp();}
   /* computador: o nome ativo troca a foto grande e mostra a legenda */
   var espacos=$$('.espaco');
   var abasEsp=$$('.espacos-abas button');

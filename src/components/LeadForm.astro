@@ -91,6 +91,7 @@ const fid = formId;
           variant === 'grade' && (f.name === 'detalhes_adicionais' || f.name === 'empresa') && 'largo',
           variant === 'cartao' && !inteiros.has(f.name) && f.name !== 'telefone' && f.name !== 'email' && 'campo-meia',
           f.type === 'select' && 'campo-select',
+          variant === 'barra' && f.name === 'empresa' && 'c-empresa',
           variant === 'barra' && f.name === 'nome' && 'c-nome',
           variant === 'barra' && f.name === 'telefone' && 'c-tel',
           variant === 'barra' && f.name === 'email' && 'c-email',

@@ -1,0 +1,319 @@
+---
+import Base from '../layouts/Base.astro';
+import Sprite from '../components/Sprite.astro';
+import LeadForm from '../components/LeadForm.astro';
+import config from '../../config.json';
+import { srcsetFoto } from '../lib/cdn';
+import '../styles/casanos-base.css';
+import '../styles/casamentos.css';   // estrutura comum das LPs (hero, galeria, gastronomia, contato, rodapé)
+import '../styles/corporativo.css';  // seções e ajustes próprios desta LP
+
+const cdn = config.media.cdn_base;
+const photos = `${cdn}/photos`;
+const fonts = `${cdn}/fonts`;
+const ph = { empresa: 'Sua empresa', nome: 'Seu nome', telefone: '(19) 90000-0000', email: 'seu@email.com', convidados: 'Ex.: 50' };
+
+const title = 'Eventos corporativos em Valinhos | CasaNós';
+const description = 'Realize eventos corporativos na CasaNós, em Valinhos (SP): estrutura para até 80 convidados, gastronomia e ambientes versáteis para integrar sua equipe.';
+const canonical = `https://${config.domain}/eventos-corporativos`;
+const heroSet = `${photos}/corporativo-hero-1600.webp 1600w, ${photos}/corporativo-hero-2560.webp 2560w`;
+const heroSizes = '(max-width: 767px) 240vw, 115vw';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'EventVenue',
+  name: 'CasaNós',
+  description,
+  url: canonical,
+  image: `${photos}/corporativo-hero-1600.webp`,
+  maximumAttendeeCapacity: 80,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Rua Dr. Antônio Bento Ferraz, 500',
+    addressLocality: 'Valinhos',
+    addressRegion: 'SP',
+    postalCode: '13278-160',
+    addressCountry: 'BR',
+  },
+};
+---
+
+<Base
+  title={title}
+  description={description}
+  canonical={canonical}
+  ogImage={`${photos}/corporativo-hero-1600.webp`}
+  theme="light"
+  jsonLd={jsonLd}
+  favicon={`${photos}/favicon.webp`}
+  faviconSvg={`${photos}/favicon.svg`}
+  appleTouchIcon={`${photos}/apple-touch-icon.webp`}
+  whatsAppShowEmpresaField={true}
+>
+  <Fragment slot="head">
+    <meta name="theme-color" content="#F4ECE1" />
+    <!-- LCP: preload que casa com o <picture> do hero (celular x computador) -->
+    <link rel="preload" as="image" type="image/webp" href={`${photos}/corporativo-hero-celular.webp`} media="(max-width: 560px)" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" href={`${photos}/corporativo-hero-1600.webp`} imagesrcset={heroSet} imagesizes={heroSizes} media="(min-width: 561px)" fetchpriority="high" />
+    <link rel="preload" href={`${fonts}/Franie-Light.woff2`} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={`${fonts}/ClarityCity-Light.woff2`} as="font" type="font/woff2" crossorigin />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </Fragment>
+
+  <Sprite />
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ic-reuniao" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="9" r="3.5"/><path d="M10 19c0-3.5 2.7-5.5 6-5.500s6 2 6 5.500"/><circle cx="6.5" cy="14" r="2.5"/><circle cx="25.500" cy="14" r="2.5"/><path d="M3 24h26M7 24v4M25 24v4"/></g></symbol>
+  <symbol id="ic-palestra" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="3" width="8" height="15" rx="4"/><path d="M7 14c0 5 4 8.500 9 8.500s9-3.500 9-8.500M16 22.500V29M11 29h10"/></g></symbol>
+  <symbol id="ic-treinamento" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6 2 12l14 6 14-6z"/><path d="M8 15v7c2 2.500 5 3.500 8 3.500s6-1 8-3.500v-7M30 12v9"/></g></symbol>
+  <symbol id="ic-ideia" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c0-3-4-5-4-10.500a8 8 0 0 1 16 0C24 17 20 19 20 22z"/><path d="M12 26h8M14 30h4"/></g></symbol>
+  <symbol id="ic-brinde" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h9l-1 7a3.500 3.500 0 0 1-7 0zM9.500 15.500V27M6 27h7M18 5h9l-1 7a3.500 3.500 0 0 1-7 0zM22.500 15.500V27M19 27h7"/></g></symbol>
+  <symbol id="ic-wellness" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 25c-4-3-6-7-6-11 0-4 3-7 6-9 3 2 6 5 6 9 0 4-2 8-6 11z"/><path d="M16 25c-6 1-11-2-13-9 4-1 7 0 9 2M16 25c6 1 11-2 13-9-4-1-7 0-9 2M8 29h16"/></g></symbol>
+  <symbol id="ic-auditorio" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="22" height="12" rx="1"/><path d="M4 23a3 3 0 0 1 6 0M13 23a3 3 0 0 1 6 0M22 23a3 3 0 0 1 6 0M3 28h26"/></g></symbol>
+  <symbol id="ic-projetor" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="26" height="13" rx="3"/><circle cx="21" cy="16.500" r="4"/><path d="M8 15h5M8 19h3M8 23v3M24 23v3"/></g></symbol>
+  <symbol id="ic-wifi" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c7.500-7 18.500-7 26 0M8 17.500c4.500-4.200 11.500-4.200 16 0M12.500 22.500c2-1.800 5-1.800 7 0"/><circle cx="16" cy="27" r="1.200"/></g></symbol>
+  <symbol id="ic-cadeira" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h14v13H9zM7 17h18v4H7zM9 21v8M23 21v8"/></g></symbol>
+  <symbol id="ic-carro" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22v-6l3-8h16l3 8v6zM5 16h22M8 22v4M24 22v4"/><circle cx="10" cy="19" r="1"/><circle cx="22" cy="19" r="1"/></g></symbol>
+  <symbol id="ic-equipe" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="4.500"/><path d="M3 27c0-5.500 4-8.500 9-8.500s9 3 9 8.500"/><circle cx="23" cy="12" r="3.500"/><path d="M23 19c3.500 0 6 2.500 6 7"/></g></symbol>
+  <symbol id="ic-escudo" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3 5 7v8c0 7 4.500 12 11 14 6.500-2 11-7 11-14V7z"/><path d="m11 15.500 3.500 3.500 6.500-7"/></g></symbol>
+  </svg>
+
+  <main class="lp-corporativo">
+<!-- ===================== HERO — foto + formulário (1ª dobra) ===================== -->
+<section id="topo" class="hero">
+  <figure class="hero-foto">
+    <picture>
+      <source media="(max-width: 560px)" type="image/webp" srcset={`${photos}/corporativo-hero-celular.webp`}>
+      <source type="image/webp" srcset={heroSet} sizes={heroSizes}>
+      <img src={`${photos}/corporativo-hero-1600.webp`} srcset={heroSet} sizes={heroSizes} alt="Casas amarelas da CasaNós com salas envidraçadas e pérgola florida sob uma grande árvore" width="2560" height="1440" fetchpriority="high">
+    </picture>
+  </figure>
+  <div class="hero-cena">
+    <div class="hero-cabeca">
+      <div class="hero-texto">
+        <div class="hero-titulo">
+          <img class="hero-logo" src={`${photos}/logo-casanos.svg`} alt="CasaNós" width="83" height="170">
+          <span class="hero-divisor" aria-hidden="true"></span>
+          <h1 class="ajusta">Um espaço para<br> reunir pessoas e&nbsp;ideias</h1>
+        </div>
+        <p class="texto">Realize eventos corporativos com&nbsp;estrutura, gastronomia e&nbsp;ambientes versáteis para&nbsp;integrar sua&nbsp;equipe.</p>
+        <!-- celular: o formulário do hero não cabe na tela; o botão leva ao formulário da seção de contato -->
+        <a class="btn btn-primario hero-cta" href="#contato">Solicite orçamento</a>
+      </div>
+    </div>
+    <div class="hero-form">
+      <div class="cartao cartao-barra">
+        <LeadForm preset="corporativo" formId="lead-form-hero" variant="barra" idPrefix="form-field-hero-" defaultTipo="Corporativo" placeholders={ph} />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AUTORIDADE ===================== -->
+<section id="autoridade" class="autoridade" aria-label="Diferenciais da CasaNós">
+  <div class="wrap">
+    <ul class="fatos aparece">
+      <li><span>Desde<br class="br-fato"> 1983</span></li>
+      <li><span>Localização estratégica<br class="br-fato"> em&nbsp;Valinhos</span></li>
+      <li><span>Até 80<br class="br-fato"> convidados</span></li>
+    </ul>
+  </div>
+  <!-- celular: os mesmos diferenciais em uma faixa que corre devagar (a lista acima continua para leitores de tela) -->
+  <div class="letreiro" aria-hidden="true"><div class="letreiro-trilho"><div class="letreiro-grupo"><span>Desde 1983</span><svg viewBox="0 0 70 42" aria-hidden="true"><use href="#onda"/></svg><span>Localização estratégica em&nbsp;Valinhos</span><svg viewBox="0 0 70 42" aria-hidden="true"><use href="#onda"/></svg><span>Até 80&nbsp;convidados</span><svg viewBox="0 0 70 42" aria-hidden="true"><use href="#onda"/></svg></div><div class="letreiro-grupo"><span>Desde 1983</span><svg viewBox="0 0 70 42" aria-hidden="true"><use href="#onda"/></svg><span>Localização estratégica em&nbsp;Valinhos</span><svg viewBox="0 0 70 42" aria-hidden="true"><use href="#onda"/></svg><span>Até 80&nbsp;convidados</span><svg viewBox="0 0 70 42" aria-hidden="true"><use href="#onda"/></svg></div></div></div>
+</section>
+
+<!-- ===================== CONCEITO ===================== -->
+<section id="conceito" class="secao conceito">
+  <div class="wrap">
+    <div class="topo-secao">
+      <svg viewBox="0 0 70 42" class="onda aparece" aria-hidden="true"><use href="#onda"/></svg>
+      <h2 class="aparece">Um cenário para novas<br> experiências corporativas</h2>
+    </div>
+    <div class="conceito-corpo">
+      <figure class="foto conceito-foto aparece"><img src={`${photos}/corporativo-conceito.webp`} srcset={srcsetFoto(`${photos}/corporativo-conceito.webp`, 1280, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 58vw" alt="Alameda de pedra ao lado das salas da CasaNós, com pérgola florida e salão envidraçado ao fundo" width="1280" height="720" loading="lazy"></figure>
+      <div class="conceito-texto">
+        <p class="texto aparece" style="--d:.08s">Com&nbsp;raízes familiares desde 1983, a&nbsp;CasaNós reúne natureza, hospitalidade e&nbsp;ambientes versáteis para&nbsp;receber diferentes formatos de&nbsp;eventos corporativos.</p>
+        <p class="texto aparece" style="--d:.14s">Localizada em&nbsp;uma região privilegiada de&nbsp;Valinhos, logo após o&nbsp;portal de&nbsp;entrada da&nbsp;cidade, a&nbsp;CasaNós oferece tranquilidade e&nbsp;privacidade com&nbsp;fácil acesso para&nbsp;quem vem de&nbsp;São&nbsp;Paulo ou&nbsp;pela Rodovia Anhanguera. Está a&nbsp;cerca de <span class="nowrap">5&nbsp;minutos</span> de&nbsp;Vinhedo, <span class="nowrap">15&nbsp;minutos</span> de&nbsp;Campinas e <span class="nowrap">25&nbsp;minutos</span> do&nbsp;Aeroporto de&nbsp;Viracopos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EVENTOS ===================== -->
+<section id="eventos" class="secao eventos">
+  <div class="wrap">
+    <div class="topo-secao">
+      <svg viewBox="0 0 70 42" class="onda aparece" aria-hidden="true"><use href="#onda"/></svg>
+      <h2 class="aparece">Versatilidade para receber<br> diferentes encontros</h2>
+    </div>
+    <ul class="icones eventos-lista">
+      <li class="aparece" style="--d:0.00s"><svg aria-hidden="true"><use href="#ic-reuniao"/></svg><span>Reuniões e&nbsp;encontros estratégicos</span></li>
+      <li class="aparece" style="--d:0.05s"><svg aria-hidden="true"><use href="#ic-palestra"/></svg><span>Palestras e&nbsp;talks</span></li>
+      <li class="aparece" style="--d:0.10s"><svg aria-hidden="true"><use href="#ic-treinamento"/></svg><span>Treinamentos e&nbsp;capacitações</span></li>
+      <li class="aparece" style="--d:0.15s"><svg aria-hidden="true"><use href="#ic-ideia"/></svg><span>Workshops e&nbsp;imersões</span></li>
+      <li class="aparece" style="--d:0.20s"><svg aria-hidden="true"><use href="#ic-brinde"/></svg><span>Convenções e&nbsp;confraternizações</span></li>
+      <li class="aparece" style="--d:0.25s"><svg aria-hidden="true"><use href="#ic-wellness"/></svg><span>Eventos wellness</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== WELLNESS ===================== -->
+<section id="wellness" class="secao bem-estar">
+  <div class="wrap bem-corpo">
+    <figure class="foto bem-foto aparece"><img src={`${photos}/galeria-11.webp`} srcset={srcsetFoto(`${photos}/galeria-11.webp`, 2000, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 58vw" alt="Aula de yoga ao pôr do sol diante do lago e do coreto da CasaNós" width="2000" height="1124" loading="lazy"></figure>
+    <div class="bem-texto">
+      <svg viewBox="0 0 70 42" class="onda aparece" aria-hidden="true"><use href="#onda"/></svg>
+      <h2 class="aparece">Bem-estar também faz parte dos&nbsp;encontros</h2>
+      <p class="texto aparece" style="--d:.08s">A&nbsp;CasaNós oferece ambientes em&nbsp;meio à&nbsp;natureza para&nbsp;atividades que&nbsp;promovem equilíbrio, integração e&nbsp;qualidade de&nbsp;vida.</p>
+      <p class="texto aparece" style="--d:.14s">Um&nbsp;espaço para&nbsp;realizar experiências wellness, como práticas de&nbsp;yoga, meditação, atividades de&nbsp;relaxamento e&nbsp;encontros voltados ao&nbsp;bem-estar das&nbsp;equipes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DIFERENCIAIS ===================== -->
+<section id="diferenciais" class="secao diferenciais">
+  <div class="wrap">
+    <div class="topo-secao">
+      <svg viewBox="0 0 70 42" class="onda aparece" aria-hidden="true"><use href="#onda"/></svg>
+      <h2 class="aparece">Estrutura e suporte<br> para seu evento</h2>
+      <p class="texto aparece" style="--d:.08s">Além dos&nbsp;ambientes, a&nbsp;CasaNós oferece recursos e&nbsp;serviços para&nbsp;apoiar a&nbsp;realização do&nbsp;seu&nbsp;evento, com&nbsp;conforto e&nbsp;praticidade para&nbsp;participantes e&nbsp;organizadores.</p>
+    </div>
+    <ul class="icones dif-lista">
+      <li class="aparece" style="--d:0.00s"><svg aria-hidden="true"><use href="#ic-auditorio"/></svg><span>Auditório climatizado para até 80&nbsp;pessoas</span></li>
+      <li class="aparece" style="--d:0.05s"><svg aria-hidden="true"><use href="#ic-projetor"/></svg><span>Projetor, tela e&nbsp;som de&nbsp;alta qualidade</span></li>
+      <li class="aparece" style="--d:0.10s"><svg aria-hidden="true"><use href="#ic-wifi"/></svg><span>Wi-Fi de&nbsp;alta velocidade</span></li>
+      <li class="aparece" style="--d:0.15s"><svg aria-hidden="true"><use href="#ic-cadeira"/></svg><span>Mobiliário próprio</span></li>
+      <li class="aparece" style="--d:0.20s"><svg aria-hidden="true"><use href="#ic-carro"/></svg><span>Estacionamento para até 100&nbsp;veículos</span></li>
+      <li class="aparece" style="--d:0.25s"><svg aria-hidden="true"><use href="#ic-equipe"/></svg><span>Equipe de&nbsp;apoio durante o&nbsp;evento</span></li>
+      <li class="aparece" style="--d:0.30s"><svg aria-hidden="true"><use href="#ic-escudo"/></svg><span>Segurança e&nbsp;limpeza pré e&nbsp;pós-evento</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== GASTRONOMIA ===================== -->
+<section id="gastronomia" class="secao gastronomia">
+  <div class="wrap">
+    <div class="topo-secao">
+      <svg viewBox="0 0 70 42" class="onda aparece" aria-hidden="true"><use href="#onda"/></svg>
+      <h2 class="aparece">Gastronomia para<br> reunir e&nbsp;integrar</h2>
+      <p class="texto aparece" style="--d:.08s">Sob a&nbsp;assinatura do <span class="nome">Chef&nbsp;Lucas&nbsp;Vieira</span>, a&nbsp;CasaNós oferece uma proposta de&nbsp;cozinha autoral e&nbsp;afetiva, com&nbsp;influências portuguesas e&nbsp;espanholas. A&nbsp;gastronomia complementa a&nbsp;programação do&nbsp;evento, com&nbsp;cardápios definidos em&nbsp;conjunto com&nbsp;os&nbsp;anfitriões.</p>
+    </div>
+    <div class="gastro-painel" id="gastro-painel">
+      <button type="button" class="gastro-item aparece ativo" style="--d:0.00s" aria-label="Ampliar foto: Paella de carnes grelhadas servida na panela"><img src={`${photos}/gastronomia-01.webp`} srcset={srcsetFoto(`${photos}/gastronomia-01.webp`, 1400, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 60vw" alt="Paella de carnes grelhadas servida na panela" width="1400" height="788" loading="lazy"><span class="gastro-zoom" aria-hidden="true"><svg><use href="#ampliar"/></svg></span></button>
+      <button type="button" class="gastro-item aparece" style="--d:0.06s" aria-label="Ampliar foto: Mesa de charcutaria com queijos, frutas e flores"><img src={`${photos}/gastronomia-02.webp`} srcset={srcsetFoto(`${photos}/gastronomia-02.webp`, 900, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 60vw" alt="Mesa de charcutaria com queijos, frutas e flores" width="900" height="1600" loading="lazy" style="object-position:50% 58%"><span class="gastro-zoom" aria-hidden="true"><svg><use href="#ampliar"/></svg></span></button>
+      <button type="button" class="gastro-item aparece" style="--d:0.12s" aria-label="Ampliar foto: Aperitivos dourados servidos em tábuas e pratos"><img src={`${photos}/gastronomia-03.webp`} srcset={srcsetFoto(`${photos}/gastronomia-03.webp`, 1400, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 60vw" alt="Aperitivos dourados servidos em tábuas e pratos" width="1400" height="788" loading="lazy"><span class="gastro-zoom" aria-hidden="true"><svg><use href="#ampliar"/></svg></span></button>
+      <button type="button" class="gastro-item aparece" style="--d:0.18s" aria-label="Ampliar foto: Paella de frutos do mar colorida"><img src={`${photos}/gastronomia-04.webp`} srcset={srcsetFoto(`${photos}/gastronomia-04.webp`, 1400, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 60vw" alt="Paella de frutos do mar colorida" width="1400" height="788" loading="lazy"><span class="gastro-zoom" aria-hidden="true"><svg><use href="#ampliar"/></svg></span></button>
+      <button type="button" class="gastro-item aparece" style="--d:0.24s" aria-label="Ampliar foto: Mesa farta de queijos e aperitivos"><img src={`${photos}/gastronomia-05.webp`} srcset={srcsetFoto(`${photos}/gastronomia-05.webp`, 1400, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 60vw" alt="Mesa farta de queijos e aperitivos" width="1400" height="788" loading="lazy"><span class="gastro-zoom" aria-hidden="true"><svg><use href="#ampliar"/></svg></span></button>
+    </div>
+    <div class="gastro-progresso" aria-hidden="true"><span id="gastro-barra"></span></div>
+    <!-- celular: miniaturas para escolher a foto (cada seção da LP passa as fotos de um jeito) -->
+    <div class="gastro-miniaturas" role="group" aria-label="Escolher foto da gastronomia">
+      <button type="button" aria-pressed="true" aria-label="Mostrar foto: Paella de carnes grelhadas servida na panela"><img src={`${photos}/gastronomia-01.webp`} srcset={srcsetFoto(`${photos}/gastronomia-01.webp`, 1400, [160, 320])} sizes="120px" alt="" width="160" height="160" loading="lazy"></button>
+      <button type="button" aria-pressed="false" aria-label="Mostrar foto: Mesa de charcutaria com queijos, frutas e flores"><img src={`${photos}/gastronomia-02.webp`} srcset={srcsetFoto(`${photos}/gastronomia-02.webp`, 900, [160, 320])} sizes="120px" alt="" width="160" height="160" loading="lazy"></button>
+      <button type="button" aria-pressed="false" aria-label="Mostrar foto: Aperitivos dourados servidos em tábuas e pratos"><img src={`${photos}/gastronomia-03.webp`} srcset={srcsetFoto(`${photos}/gastronomia-03.webp`, 1400, [160, 320])} sizes="120px" alt="" width="160" height="160" loading="lazy"></button>
+      <button type="button" aria-pressed="false" aria-label="Mostrar foto: Paella de frutos do mar colorida"><img src={`${photos}/gastronomia-04.webp`} srcset={srcsetFoto(`${photos}/gastronomia-04.webp`, 1400, [160, 320])} sizes="120px" alt="" width="160" height="160" loading="lazy"></button>
+      <button type="button" aria-pressed="false" aria-label="Mostrar foto: Mesa farta de queijos e aperitivos"><img src={`${photos}/gastronomia-05.webp`} srcset={srcsetFoto(`${photos}/gastronomia-05.webp`, 1400, [160, 320])} sizes="120px" alt="" width="160" height="160" loading="lazy"></button>
+    </div>
+    <div class="gastro-controles">
+      <button type="button" class="seta" id="gastro-ant" aria-label="Foto anterior da gastronomia"><svg aria-hidden="true"><use href="#seta-esq"/></svg></button>
+      <button type="button" class="seta" id="gastro-prox" aria-label="Próxima foto da gastronomia"><svg aria-hidden="true"><use href="#seta-dir"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HOSPEDAGEM ===================== -->
+<section id="hospedagem" class="secao hospedagem">
+  <div class="wrap">
+    <div class="hosp-corpo">
+      <div class="hosp-texto">
+        <svg viewBox="0 0 70 42" class="onda aparece" aria-hidden="true"><use href="#onda"/></svg>
+        <h2 class="aparece">Mais praticidade para<br> quem vem de&nbsp;longe</h2>
+        <p class="texto aparece" style="--d:.08s">A&nbsp;CasaNós conta com uma&nbsp;parceria com&nbsp;o <span class="nome">Valinhos Plaza Hotel</span>, que&nbsp;oferece hospedagem em <span class="nome">apartamentos e&nbsp;bangalôs</span>, além de&nbsp;estrutura de&nbsp;lazer.</p>
+        <p class="texto aparece hosp-extra" style="--d:.14s">Uma de&nbsp;suas entradas fica a&nbsp;apenas <span class="nome">200&nbsp;metros</span> da&nbsp;CasaNós, facilitando a&nbsp;estadia de&nbsp;participantes e&nbsp;equipes que&nbsp;vêm de&nbsp;outras cidades.</p>
+      </div>
+      <figure class="foto hosp-foto hosp-troca aparece" style="--d:.1s"><img src={`${photos}/corporativo-hotel-01.webp`} alt="Apartamento do Valinhos Plaza Hotel, com cama de casal, bancada de trabalho e janela para o verde" width="992" height="554" loading="lazy"><img src={`${photos}/corporativo-hotel-02.webp`} alt="Apartamento do Valinhos Plaza Hotel, com armário, frigobar, televisão e mesa de apoio" width="992" height="556" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GALERIA ===================== -->
+<section id="galeria" class="secao galeria">
+  <div class="wrap">
+    <div class="topo-secao">
+      <svg viewBox="0 0 70 42" class="onda aparece" aria-hidden="true"><use href="#onda"/></svg>
+      <h2 class="aparece">Descubra os ambientes<br> da&nbsp;CasaNós</h2>
+    </div>
+  </div>
+  <div class="galeria-trilho" id="galeria-trilho" data-lenis-prevent-horizontal>
+    <button type="button" class="galeria-item" style="--ar:16/9"><img src={`${photos}/corporativo-galeria-auditorio.webp`} srcset={srcsetFoto(`${photos}/corporativo-galeria-auditorio.webp`, 1536, [480, 800])} sizes="(max-width: 700px) 533px, 820px" alt="Auditório montado com cadeiras, poltronas no palco, telão e portas de vidro para o jardim" width="1536" height="941" loading="lazy"></button>
+    <button type="button" class="galeria-item" style="--ar:16/9"><img src={`${photos}/galeria-10.webp`} srcset={srcsetFoto(`${photos}/galeria-10.webp`, 2000, [480, 800])} sizes="(max-width: 700px) 533px, 820px" alt="Sala de eventos com cadeiras em fileiras, mesa de apoio e telão" width="2000" height="1316" loading="lazy"></button>
+    <button type="button" class="galeria-item" style="--ar:16/9"><img src={`${photos}/galeria_06.webp`} srcset={srcsetFoto(`${photos}/galeria_06.webp`, 1672, [480, 800])} sizes="(max-width: 700px) 533px, 820px" alt="Salão com mesa de buffet, flores, velas e portas de vidro abertas para a área externa" width="1672" height="941" loading="lazy"></button>
+    <button type="button" class="galeria-item" style="--ar:16/9"><img src={`${photos}/corporativo-galeria-patio.webp`} srcset={srcsetFoto(`${photos}/corporativo-galeria-patio.webp`, 1280, [480, 800])} sizes="(max-width: 700px) 533px, 820px" alt="Fachada amarela da CasaNós com salão envidraçado, pérgola florida e pátio de pedra" width="1280" height="720" loading="lazy"></button>
+    <button type="button" class="galeria-item" style="--ar:16/9"><img src={`${photos}/corporativo-galeria-tenda.webp`} srcset={srcsetFoto(`${photos}/corporativo-galeria-tenda.webp`, 1280, [480, 800])} sizes="(max-width: 700px) 533px, 820px" alt="Pátio coberto por tecidos claros diante do salão envidraçado da CasaNós" width="1280" height="720" loading="lazy"></button>
+    <button type="button" class="galeria-item" style="--ar:16/9"><img src={`${photos}/galeria_04.webp`} srcset={srcsetFoto(`${photos}/galeria_04.webp`, 1280, [480, 800])} sizes="(max-width: 700px) 533px, 820px" alt="Pérgola com buganvílias ao longo da casa amarela, com o logo da CasaNós na fachada" width="1280" height="720" loading="lazy"></button>
+    <button type="button" class="galeria-item" style="--ar:3/4;--pos:50% 62%"><img src={`${photos}/galeria-12.webp`} srcset={srcsetFoto(`${photos}/galeria-12.webp`, 1153, [480, 800])} sizes="(max-width: 700px) 533px, 820px" alt="Fire pit aceso entre as árvores, com cadeiras ao redor e caminho de pedriscos" width="1153" height="2048" loading="lazy"></button>
+  </div>
+  <div class="wrap galeria-controles">
+    <button type="button" class="seta" id="galeria-ant" aria-label="Fotos anteriores"><svg aria-hidden="true"><use href="#seta-esq"/></svg></button>
+    <div class="galeria-progresso" aria-hidden="true"><span id="galeria-barra"></span></div>
+    <button type="button" class="seta" id="galeria-prox" aria-label="Próximas fotos"><svg aria-hidden="true"><use href="#seta-dir"/></svg></button>
+  </div>
+</section>
+
+<!-- ===================== CONTATO ===================== -->
+<section id="contato" class="secao contato">
+  <figure class="contato-fundo" aria-hidden="true"><img src={`${photos}/galeria_03.webp`} srcset={srcsetFoto(`${photos}/galeria_03.webp`, 1280, [800, 1200])} sizes="100vw" alt="" width="1280" height="720" loading="lazy" decoding="async"></figure>
+  <div class="wrap contato-corpo">
+    <div class="contato-texto">
+      <svg viewBox="0 0 70 42" class="onda aparece" aria-hidden="true"><use href="#onda"/></svg>
+      <h2 class="aparece">Planeje seu próximo<br> evento corporativo<br> na&nbsp;CasaNós</h2>
+      <p class="texto aparece" style="--d:.08s">Preencha o&nbsp;formulário e, em&nbsp;breve, nosso time entrará em&nbsp;contato com&nbsp;você.</p>
+    </div>
+    <div class="cartao aparece" style="--d:.1s">
+      <LeadForm preset="corporativo" formId="lead-form-contato" variant="cartao" defaultTipo="Corporativo" placeholders={ph} class="form-contato" />
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LOCALIZAÇÃO ===================== -->
+<section id="localizacao" class="secao local">
+  <div class="wrap local-corpo">
+    <div class="local-texto">
+      <svg viewBox="0 0 70 42" class="onda aparece" aria-hidden="true"><use href="#onda"/></svg>
+      <h2 class="aparece">Um cenário<br> que convida<br> a&nbsp;desacelerar</h2>
+      <address class="local-endereco aparece" style="--d:.08s"><svg aria-hidden="true"><use href="#pino"/></svg><span>Rua Dr.&nbsp;Antônio Bento Ferraz, 500<br> Bairro Dois Córregos<br> Valinhos&nbsp;–&nbsp;SP, 13278-160</span></address>
+      <p class="aparece" style="--d:.14s"><a class="btn btn-contorno" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Dr.%20Ant%C3%B4nio%20Bento%20Ferraz%2C%20500%2C%20Valinhos%20-%20SP%2C%2013278-160" target="_blank" rel="noopener">Ver no mapa</a></p>
+    </div>
+    <figure class="foto local-foto aparece" style="--d:.1s"><img src={`${photos}/sobre-alameda.webp`} srcset={srcsetFoto(`${photos}/sobre-alameda.webp`, 2000, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 58vw" alt="Alameda de pedra com postes antigos entre o lago e o gramado da CasaNós" width="2000" height="1125" loading="lazy"></figure>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== RODAPÉ ===================== -->
+<footer class="rodape">
+  <div class="wrap rodape-linha">
+    <a class="rodape-logo" href="#topo" aria-label="CasaNós — voltar ao início"><img src={`${photos}/logo-casanos.svg`} alt="CasaNós" width="83" height="170" loading="lazy"></a>
+    <p class="rodape-direitos">Copyright © 2026 CasaNós<span class="rodape-traco"> -</span><br class="rodape-br"> Todos os&nbsp;direitos reservados</p>
+    <p class="rodape-credito">Desenvolvido por <a class="rodape-dmove" href="https://dmove.com.br" target="_blank" rel="noopener"><img src={`${photos}/logo-dmove.webp`} alt="Dmove" width="600" height="134" loading="lazy"></a></p>
+  </div>
+</footer>
+
+<!-- lightbox da galeria -->
+<dialog class="lightbox" id="lightbox" aria-label="Galeria de fotos">
+  <div class="lightbox-corpo" data-lenis-prevent>
+    <img src="" alt="">
+    <button type="button" class="lb-btn lb-fechar" aria-label="Fechar galeria"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+    <button type="button" class="lb-btn lb-ant" aria-label="Foto anterior"><svg aria-hidden="true"><use href="#seta-esq"/></svg></button>
+    <button type="button" class="lb-btn lb-prox" aria-label="Próxima foto"><svg aria-hidden="true"><use href="#seta-dir"/></svg></button>
+    <p class="lb-contador" aria-live="polite"></p>
+  </div>
+</dialog>
+
+  <script>
+    import { initForms } from '../scripts/forms';
+    import { initDateFields } from '../scripts/date-field';
+    import '../scripts/casamentos.js';
+
+    initDateFields();
+    initForms();
+  </script>
+</Base>

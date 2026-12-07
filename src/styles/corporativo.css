@@ -1,0 +1,94 @@
+/* LP /eventos-corporativos — complementa casamentos.css (que traz a estrutura comum das LPs) */
+
+/* ---------- hero ---------- */
+/* a foto é de arquitetura: menos ampliação, imagem um pouco mais alta e névoa mais baixa, para as salas aparecerem */
+.lp-corporativo .hero{--foto-zoom:1.04;overflow:hidden;background:rgb(var(--nevoa-hero))}
+.hero-cta{display:none}
+@media (min-width:768px){
+  .lp-corporativo .hero-foto img{position:relative;top:-14%}
+  .lp-corporativo .hero-foto::after{background:linear-gradient(0deg,rgb(var(--nevoa-hero)) 0,rgb(var(--nevoa-hero)) calc(14% + 20px),rgba(var(--nevoa-hero),.93) calc(250px + 4vh),rgba(var(--nevoa-hero),.82) calc(330px + 5vh),rgba(var(--nevoa-hero),.35) calc(380px + 5vh),rgba(var(--nevoa-hero),0) calc(430px + 5vh))}
+  /* título em duas linhas; o subtítulo ocupa o que sobrar */
+  .lp-corporativo .hero-titulo{flex:0 0 auto}
+  .lp-corporativo .hero h1{white-space:nowrap}
+  .lp-corporativo .hero-texto .texto{flex:1 1 240px;max-width:38ch}
+}
+/* formulário em linha com um campo a mais (Nome da empresa) */
+@media (min-width:1200px){
+  .lp-corporativo .campos-barra{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.05fr) minmax(136px,1fr) minmax(0,1.15fr) minmax(124px,.9fr) minmax(132px,.9fr) minmax(176px,1.15fr);gap:10px}
+}
+@media (min-width:768px) and (max-width:1199px){
+  .lp-corporativo .campos-barra{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .lp-corporativo .hero-foto::after{background:linear-gradient(0deg,rgb(var(--nevoa-hero)) 0,rgb(var(--nevoa-hero)) calc(14% + 20px),rgba(var(--nevoa-hero),.93) calc(300px + 4vh),rgba(var(--nevoa-hero),.82) calc(380px + 5vh),rgba(var(--nevoa-hero),.35) calc(430px + 5vh),rgba(var(--nevoa-hero),0) calc(480px + 5vh))}
+}
+@media (min-width:768px){
+  .lp-corporativo .form-barra .campos-barra .btn{grid-column:auto;width:100%;margin:0;padding:0 12px;white-space:nowrap}
+}
+@media (min-width:768px) and (max-width:1199px){
+  .lp-corporativo .form-barra .campos-barra .btn{grid-column:span 2}
+}
+
+/* notebook pequeno: sete colunas na linha, com menos respiro dentro dos campos */
+@media (min-width:1200px) and (max-width:1359px){
+  .lp-corporativo .campos-barra{gap:8px}
+  .lp-corporativo .form-barra .campo input{padding:0 9px;font-size:13px}
+}
+
+/* ---------- conceito (título em duas linhas) ---------- */
+.lp-corporativo .conceito h2{white-space:normal;font-size:clamp(30px,2.3vw + 14px,50px)}
+
+/* ---------- listas com ícones (eventos e diferenciais) ---------- */
+.icones{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center}
+.icones li{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;font-size:clamp(15px,.25vw + 14px,17px);line-height:1.35;text-wrap:balance}
+.icones svg{width:44px;height:44px;flex:none}
+
+.eventos{background:var(--cor-papel)}
+.eventos-lista{gap:16px;max-width:960px;margin-inline:auto}
+.eventos-lista li{width:calc((100% - 32px)/3);padding:34px 20px 30px;background:#fff;border:1px solid var(--cor-borda);border-radius:4px}
+.eventos-lista svg{color:var(--cor-rubi)}
+
+.diferenciais{background:var(--cor-rubi)}
+.diferenciais h2,.diferenciais .topo-secao .texto,.dif-lista{color:var(--cor-papel)}
+.dif-lista{row-gap:44px}
+.dif-lista li{width:25%;padding:0 18px}
+.dif-lista svg{color:#F0B93A}
+
+/* ---------- wellness e localização: foto e texto lado a lado ---------- */
+.bem-corpo,.local-corpo{display:grid;gap:clamp(36px,5vw,88px);align-items:center}
+.bem-corpo{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.local-corpo{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.bem-foto,.local-foto{aspect-ratio:4/3}
+.bem-texto .onda,.local-texto .onda{margin:0 0 22px}
+.bem-texto h2,.local-texto h2{font-size:clamp(30px,2.3vw + 14px,48px)}
+.bem-texto h2{text-wrap:balance;font-size:clamp(30px,1.7vw + 14px,41px)}
+.bem-texto .texto{margin-top:18px;max-width:44ch}
+.bem-texto .texto + .texto{margin-top:14px}
+.local-endereco{display:flex;gap:12px;margin:22px 0 0;font-style:normal;font-size:clamp(16px,.2vw + 15px,18px);line-height:1.6}
+.local-endereco svg{flex:none;width:20px;height:20px;margin-top:4px;color:var(--cor-mostarda)}
+.local-texto p{margin-top:28px}
+
+@media (max-width:900px){
+  .bem-corpo,.local-corpo{grid-template-columns:minmax(0,1fr);gap:32px}
+  .bem-texto,.local-texto{order:-1;text-align:center}
+  .bem-texto .onda,.local-texto .onda{margin:0 auto 22px}
+  .bem-texto .texto{margin-inline:auto}
+  .local-endereco{justify-content:center;text-align:left}
+  .dif-lista li{width:calc(100% / 3)}
+}
+@media (max-width:767px){
+  .lp-corporativo .hero{--foto-zoom:1.02}
+  .lp-corporativo .hero-cta{display:inline-flex;margin:20px auto 0}
+  .lp-corporativo .hero-cena{padding-bottom:clamp(84px,22vw,112px)}
+}
+@media (max-width:640px){
+  .eventos-lista{gap:10px}
+  .eventos-lista li{width:calc((100% - 10px)/2);padding:22px 10px 20px;gap:12px}
+  .icones svg{width:36px;height:36px}
+  .dif-lista{row-gap:30px}
+  .dif-lista li{width:50%;padding:0 10px;gap:12px}
+  .icones li{font-size:14.5px}
+}
+@media (max-width:560px){
+  .lp-corporativo h2{font-size:min(28px,7.4vw);white-space:normal;text-wrap:balance}
+  .lp-corporativo h2 br{display:none}
+  .lp-corporativo .conceito-texto .texto{text-align:center}
+}
