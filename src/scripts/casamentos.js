@@ -1,5 +1,5 @@
-// Interações das LPs /casamentos e /eventos-corporativos (rolagem suave, galeria, espaços, gastronomia, lightbox).
-// A seção "espaços" existe só em /casamentos.
+// Interações das LPs /casamentos, /celebracoes e /eventos-corporativos (rolagem suave, galeria, espaços, gastronomia, lightbox).
+// A seção "espaços" existe só em /casamentos e /celebracoes.
 // O envio dos formulários fica em forms.ts; o popup de WhatsApp é o do template.
 import Lenis from 'lenis';
 

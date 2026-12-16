@@ -1,0 +1,51 @@
+/* LP /celebracoes — complementa casamentos.css (que traz a estrutura comum das LPs, inclusive os espaços) */
+
+/* ---------- hero: no celular o formulário some e entra um botão para o contato ---------- */
+.hero-cta{display:none}
+@media (max-width:767px){
+  .lp-celebracoes .hero-cta{display:inline-flex;margin:20px auto 0}
+  .lp-celebracoes .hero-cena{padding-bottom:clamp(84px,22vw,112px)}
+}
+
+/* ---------- eventos: quatro cartões com ícone ---------- */
+.icones{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center}
+.icones li{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;font-size:clamp(15px,.25vw + 14px,17px);line-height:1.35;text-wrap:balance}
+.icones svg{width:44px;height:44px;flex:none}
+
+.eventos{background:var(--cor-papel)}
+.eventos-lista{gap:16px;max-width:1040px;margin-inline:auto}
+.eventos-lista li{width:calc((100% - 48px)/4);padding:34px 20px 30px;background:#fff;border:1px solid var(--cor-borda);border-radius:4px}
+.eventos-lista svg{color:var(--cor-rubi)}
+
+/* ---------- localização: texto e foto lado a lado ---------- */
+.local-corpo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,5vw,88px);align-items:center}
+.local-foto{aspect-ratio:4/3}
+.local-texto .onda{margin:0 0 22px}
+.local-texto h2{font-size:clamp(30px,2.3vw + 14px,48px)}
+.local-endereco{display:flex;gap:12px;margin:22px 0 0;font-style:normal;font-size:clamp(16px,.2vw + 15px,18px);line-height:1.6}
+.local-endereco svg{flex:none;width:20px;height:20px;margin-top:4px;color:var(--cor-mostarda)}
+.local-texto p{margin-top:28px}
+
+/* ---------- conceito: dois parágrafos corridos ---------- */
+.lp-celebracoes .conceito-texto .texto + .texto{margin-top:14px}
+
+@media (max-width:900px){
+  .local-corpo{grid-template-columns:minmax(0,1fr);gap:32px}
+  .local-texto{order:-1;text-align:center}
+  .local-texto .onda{margin:0 auto 22px}
+  .local-endereco{justify-content:center;text-align:left}
+}
+@media (max-width:767px){
+  .eventos-lista li{width:calc((100% - 16px)/2)}
+}
+@media (max-width:640px){
+  .eventos-lista{gap:10px}
+  .eventos-lista li{width:calc((100% - 10px)/2);padding:22px 10px 20px;gap:12px}
+  .icones svg{width:36px;height:36px}
+  .icones li{font-size:14.5px}
+}
+@media (max-width:560px){
+  .lp-celebracoes h2{font-size:min(28px,7.4vw);white-space:normal;text-wrap:balance}
+  .lp-celebracoes h2 br{display:none}
+  .lp-celebracoes .conceito-texto .texto{text-align:center}
+}

@@ -1,0 +1,331 @@
+---
+import Base from '../layouts/Base.astro';
+import Sprite from '../components/Sprite.astro';
+import LeadForm from '../components/LeadForm.astro';
+import config from '../../config.json';
+import { srcsetFoto } from '../lib/cdn';
+import '../styles/casanos-base.css';
+import '../styles/casamentos.css';   // estrutura comum das LPs (hero, espaços, galeria, gastronomia, contato, rodapé)
+import '../styles/celebracoes.css';  // seções e ajustes próprios desta LP
+
+const cdn = config.media.cdn_base;
+const photos = `${cdn}/photos`;
+const fonts = `${cdn}/fonts`;
+// placeholders do design (DDD de Valinhos) sobre o padrão do preset
+const ph = { telefone: '(19) 90000-0000', email: 'seu@email.com', convidados: 'Ex.: 100' };
+
+const title = 'Celebrações em Valinhos | CasaNós';
+const description = 'Comemore bodas, aniversários e momentos especiais em meio à natureza, na CasaNós, em Valinhos (SP): ambientes acolhedores, gastronomia autoral do Chef Lucas Vieira e hospedagem parceira por perto.';
+const canonical = `https://${config.domain}/celebracoes`;
+const heroSet = `${photos}/celebracoes-hero-1600.webp 1600w, ${photos}/celebracoes-hero-2560.webp 2560w`;
+const heroSizes = '(max-width: 767px) 240vw, 115vw';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'EventVenue',
+  name: 'CasaNós',
+  description,
+  url: canonical,
+  image: `${photos}/celebracoes-hero-1600.webp`,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Rua Dr. Antônio Bento Ferraz, 500',
+    addressLocality: 'Valinhos',
+    addressRegion: 'SP',
+    postalCode: '13278-160',
+    addressCountry: 'BR',
+  },
+};
+---
+
+<Base
+  title={title}
+  description={description}
+  canonical={canonical}
+  ogImage={`${photos}/celebracoes-hero-1600.webp`}
+  theme="light"
+  jsonLd={jsonLd}
+  favicon={`${photos}/favicon.webp`}
+  faviconSvg={`${photos}/favicon.svg`}
+  appleTouchIcon={`${photos}/apple-touch-icon.webp`}
+>
+  <Fragment slot="head">
+    <meta name="theme-color" content="#F4ECE1" />
+    <!-- LCP: preload que casa com o <picture> do hero (celular x computador) -->
+    <link rel="preload" as="image" type="image/webp" href={`${photos}/celebracoes-hero-celular.webp`} media="(max-width: 560px)" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" href={`${photos}/celebracoes-hero-1600.webp`} imagesrcset={heroSet} imagesizes={heroSizes} media="(min-width: 561px)" fetchpriority="high" />
+    <link rel="preload" href={`${fonts}/Franie-Light.woff2`} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={`${fonts}/ClarityCity-Light.woff2`} as="font" type="font/woff2" crossorigin />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </Fragment>
+
+  <Sprite />
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ic-bodas" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11.500" cy="20.500" r="6.500"/><circle cx="20.500" cy="20.500" r="6.500"/><path d="M16 4.500 18.500 7.500 16 11 13.500 7.500z"/><path d="M13.500 7.500h5"/></g></symbol>
+  <symbol id="ic-aniversario" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 28h22M7 28V18h18v10M7 23c2.300 2 4.500 2 6.500 0s4.200-2 6.500 0 3.500 1.600 5 0"/><path d="M12 18v-4.500M16 18v-4.500M20 18v-4.500"/><path d="M12 11.500c-1.100-1.300-1.100-2.300 0-3.800 1.100 1.500 1.100 2.500 0 3.800zM16 11.500c-1.100-1.300-1.100-2.300 0-3.800 1.100 1.500 1.100 2.500 0 3.800zM20 11.500c-1.100-1.300-1.100-2.300 0-3.800 1.100 1.500 1.100 2.500 0 3.800z"/></g></symbol>
+  <symbol id="ic-familia" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.500" cy="8.500" r="3.500"/><circle cx="22.500" cy="8.500" r="3.500"/><circle cx="16" cy="19.500" r="2.800"/><path d="M3 20.500c0-4 3-6.500 6.500-6.500S16 16.500 16 16.500M29 20.500c0-4-3-6.500-6.500-6.500S16 16.500 16 16.500M11 29c0-3.200 2.200-4.800 5-4.800s5 1.600 5 4.800"/></g></symbol>
+  <symbol id="ic-batizado" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2.500c-1.600 2.100-2.600 3.500-2.600 4.700a2.600 2.600 0 0 0 5.200 0c0-1.200-1-2.600-2.600-4.700z"/><path d="M4.500 24c0-6.500 5-11.500 11.500-11.500S27.500 17.500 27.500 24z"/><path d="M16 12.500V24M10.500 14.500 12 24M21.500 14.500 20 24M6.800 18.500 8.500 24M25.200 18.500 23.500 24M9 28.500h14"/></g></symbol>
+  </svg>
+
+  <main class="lp-celebracoes">
+<!-- ===================== HERO — foto + formulário (1ª dobra) ===================== -->
+<section id="topo" class="hero">
+  <figure class="hero-foto">
+    <picture>
+      <source media="(max-width: 560px)" type="image/webp" srcset={`${photos}/celebracoes-hero-celular.webp`}>
+      <source type="image/webp" srcset={heroSet} sizes={heroSizes}>
+      <img src={`${photos}/celebracoes-hero-1600.webp`} srcset={heroSet} sizes={heroSizes} alt="Pavilhão com cobertura transparente, cortinas de voile e luzes, onde um casal comemora bodas de ouro ao lado dos convidados" width="2560" height="1440" fetchpriority="high">
+    </picture>
+  </figure>
+  <div class="hero-cena">
+    <div class="hero-cabeca">
+      <div class="hero-texto">
+        <div class="hero-titulo">
+          <img class="hero-logo" src={`${photos}/logo-casanos.svg`} alt="CasaNós" width="83" height="170">
+          <span class="hero-divisor" aria-hidden="true"></span>
+          <h1 class="ajusta">Um espaço para<br> celebrar&nbsp;histórias</h1>
+        </div>
+        <p class="texto">Comemore bodas, aniversários e&nbsp;momentos especiais <span class="nowrap">em&nbsp;meio à&nbsp;natureza.</span></p>
+        <!-- celular: o formulário do hero não cabe na tela; o botão leva ao formulário da seção de contato -->
+        <a class="btn btn-primario hero-cta" href="#contato">Solicite orçamento</a>
+      </div>
+    </div>
+    <div class="hero-form">
+      <div class="cartao cartao-barra">
+        <LeadForm formId="lead-form-hero" variant="barra" idPrefix="form-field-hero-" buttonLabel="Solicite orçamento" placeholders={ph} />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AUTORIDADE ===================== -->
+<section id="autoridade" class="autoridade" aria-label="Diferenciais da CasaNós">
+  <div class="wrap">
+    <ul class="fatos aparece">
+      <li><span>Desde<br class="br-fato"> 1983</span></li>
+      <li><span>Melhor localização<br class="br-fato"> do&nbsp;interior de&nbsp;SP</span></li>
+      <li><span>Natureza<br class="br-fato"> exuberante</span></li>
+    </ul>
+  </div>
+  <!-- celular: os mesmos diferenciais em uma faixa que corre devagar (a lista acima continua para leitores de tela) -->
+  <div class="letreiro" aria-hidden="true"><div class="letreiro-trilho"><div class="letreiro-grupo"><span>Desde 1983</span><svg viewBox="0 0 70 42" aria-hidden="true"><use href="#onda"/></svg><span>Melhor localização do&nbsp;interior de&nbsp;SP</span><svg viewBox="0 0 70 42" aria-hidden="true"><use href="#onda"/></svg><span>Natureza exuberante</span><svg viewBox="0 0 70 42" aria-hidden="true"><use href="#onda"/></svg></div><div class="letreiro-grupo"><span>Desde 1983</span><svg viewBox="0 0 70 42" aria-hidden="true"><use href="#onda"/></svg><span>Melhor localização do&nbsp;interior de&nbsp;SP</span><svg viewBox="0 0 70 42" aria-hidden="true"><use href="#onda"/></svg><span>Natureza exuberante</span><svg viewBox="0 0 70 42" aria-hidden="true"><use href="#onda"/></svg></div></div></div>
+</section>
+
+<!-- ===================== CONCEITO ===================== -->
+<section id="conceito" class="secao conceito">
+  <div class="wrap">
+    <div class="topo-secao">
+      <svg viewBox="0 0 70 42" class="onda aparece" aria-hidden="true"><use href="#onda"/></svg>
+      <h2 class="aparece">Propósito em<br class="br-p"> <span class="nowrap">receber e&nbsp;acolher</span></h2>
+    </div>
+    <div class="conceito-corpo">
+      <figure class="foto conceito-foto aparece"><img src={`${photos}/conceito.webp`} srcset={srcsetFoto(`${photos}/conceito.webp`, 1673, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 50vw" alt="Casa histórica amarela da CasaNós, com a capela ao lado e o pátio de pedra" width="1673" height="940" loading="lazy"></figure>
+      <div class="conceito-texto">
+        <p class="texto aparece" style="--d:.08s">Com&nbsp;raízes familiares desde 1983, a&nbsp;CasaNós nasceu do&nbsp;desejo de&nbsp;aproximar pessoas e&nbsp;criar momentos que&nbsp;permanecem na&nbsp;memória. Em&nbsp;uma&nbsp;propriedade cercada pela&nbsp;natureza, reúne ambientes acolhedores e&nbsp;versáteis para&nbsp;celebrar bodas, aniversários e&nbsp;encontros em&nbsp;família, com&nbsp;hospitalidade e&nbsp;cuidado em&nbsp;cada recepção.</p>
+        <p class="texto aparece" style="--d:.14s">Localizada em&nbsp;uma região privilegiada de&nbsp;Valinhos, logo após o&nbsp;portal de&nbsp;entrada da&nbsp;cidade, oferece tranquilidade e&nbsp;privacidade, sem&nbsp;abrir mão da&nbsp;praticidade: fica a&nbsp;<span class="nowrap">5&nbsp;minutos</span> de&nbsp;Vinhedo, <span class="nowrap">15&nbsp;minutos</span> de&nbsp;Campinas e <span class="nowrap">25&nbsp;minutos</span> do&nbsp;Aeroporto de&nbsp;Viracopos, com&nbsp;fácil acesso pela Rodovia Anhanguera.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ESPAÇOS ===================== -->
+<section id="espacos" class="secao espacos">
+  <div class="wrap">
+    <div class="topo-secao">
+      <svg viewBox="0 0 70 42" class="onda aparece" aria-hidden="true"><use href="#onda"/></svg>
+      <h2 class="aparece">Ambientes para celebrar<br> bons momentos</h2>
+    </div>
+    <!-- celular: os nomes viram pílulas; a foto e a legenda do espaço escolhido aparecem abaixo -->
+    <div class="espacos-abas" role="group" aria-label="Escolha o espaço">
+      <button type="button" aria-pressed="true" aria-controls="espaco-1">Jardim e&nbsp;área para encontros ao&nbsp;ar&nbsp;livre</button>
+      <button type="button" aria-pressed="false" aria-controls="espaco-2">Lago e coreto</button>
+      <button type="button" aria-pressed="false" aria-controls="espaco-3">Pergolado e capela</button>
+      <button type="button" aria-pressed="false" aria-controls="espaco-4">Área da piscina</button>
+      <button type="button" aria-pressed="false" aria-controls="espaco-5">Salão climatizado</button>
+      <button type="button" aria-pressed="false" aria-controls="espaco-6">Área externa</button>
+      <button type="button" aria-pressed="false" aria-controls="espaco-7">Fire pit</button>
+    </div>
+    <ul class="espacos-lista aparece" id="espacos-lista">
+      <li class="espaco ativo">
+        <figure class="foto"><img src={`${photos}/espaco-jardim.webp`} srcset={srcsetFoto(`${photos}/espaco-jardim.webp`, 1600, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 50vw" alt="Cerimônia ao ar livre no jardim, com cadeiras e corredor de flores brancas" width="1600" height="900" loading="lazy"></figure>
+        <div class="espaco-detalhe" id="espaco-1"><p class="espaco-nome" aria-hidden="true">Jardim e&nbsp;área para encontros ao&nbsp;ar&nbsp;livre</p><p class="espaco-leg">Um&nbsp;cenário natural para&nbsp;reunir pessoas e&nbsp;aproveitar a&nbsp;celebração ao&nbsp;ar&nbsp;livre.</p></div>
+        <h3><button type="button" class="espaco-botao" aria-expanded="true" aria-controls="espaco-1"><span class="espaco-num" aria-hidden="true">01</span><span>Jardim e&nbsp;área para encontros ao&nbsp;ar&nbsp;livre</span></button></h3>
+      </li>
+      <li class="espaco">
+        <figure class="foto"><img src={`${photos}/espaco-lago-coreto.webp`} srcset={srcsetFoto(`${photos}/espaco-lago-coreto.webp`, 900, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 50vw" alt="Lago com coreto e cerimônia montada às margens" width="900" height="1600" loading="lazy" style="object-position:50% 44%"></figure>
+        <div class="espaco-detalhe" id="espaco-2"><p class="espaco-nome" aria-hidden="true">Lago e&nbsp;coreto</p><p class="espaco-leg">Elementos que&nbsp;acrescentam personalidade e&nbsp;charme aos&nbsp;encontros.</p></div>
+        <h3><button type="button" class="espaco-botao" aria-expanded="false" aria-controls="espaco-2"><span class="espaco-num" aria-hidden="true">02</span><span>Lago e&nbsp;coreto</span></button></h3>
+      </li>
+      <li class="espaco">
+        <figure class="foto"><img src={`${photos}/espaco-pergolado-capela.webp`} srcset={srcsetFoto(`${photos}/espaco-pergolado-capela.webp`, 900, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 50vw" alt="Corredor florido sob o pergolado, com a capela ao fundo" width="900" height="1600" loading="lazy" style="object-position:50% 32%"></figure>
+        <div class="espaco-detalhe" id="espaco-3"><p class="espaco-nome" aria-hidden="true">Pergolado e&nbsp;capela</p><p class="espaco-leg">Ambientes acolhedores para&nbsp;momentos especiais e&nbsp;celebrações intimistas.</p></div>
+        <h3><button type="button" class="espaco-botao" aria-expanded="false" aria-controls="espaco-3"><span class="espaco-num" aria-hidden="true">03</span><span>Pergolado e&nbsp;capela</span></button></h3>
+      </li>
+      <li class="espaco">
+        <figure class="foto"><img src={`${photos}/espaco-piscina.webp`} srcset={srcsetFoto(`${photos}/espaco-piscina.webp`, 1600, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 50vw" alt="Área da piscina cercada por árvores e balaustrada branca" width="1600" height="900" loading="lazy" style="object-position:42% 50%"></figure>
+        <div class="espaco-detalhe" id="espaco-4"><p class="espaco-nome" aria-hidden="true">Área da&nbsp;piscina</p><p class="espaco-leg">Um&nbsp;espaço ao&nbsp;ar&nbsp;livre que&nbsp;amplia as&nbsp;possibilidades de&nbsp;convivência e&nbsp;recepção.</p></div>
+        <h3><button type="button" class="espaco-botao" aria-expanded="false" aria-controls="espaco-4"><span class="espaco-num" aria-hidden="true">04</span><span>Área da&nbsp;piscina</span></button></h3>
+      </li>
+      <li class="espaco">
+        <figure class="foto"><img src={`${photos}/espaco-salao.webp`} srcset={srcsetFoto(`${photos}/espaco-salao.webp`, 900, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 50vw" alt="Salão climatizado com mesa de buffet, flores e portas de vidro para o jardim" width="900" height="1600" loading="lazy" style="object-position:50% 52%"></figure>
+        <div class="espaco-detalhe" id="espaco-5"><p class="espaco-nome" aria-hidden="true">Salão climatizado</p><p class="espaco-leg">Espaço interno integrado às áreas externas, com&nbsp;capacidade para&nbsp;até&nbsp;100&nbsp;convidados sentados.</p></div>
+        <h3><button type="button" class="espaco-botao" aria-expanded="false" aria-controls="espaco-5"><span class="espaco-num" aria-hidden="true">05</span><span>Salão climatizado</span></button></h3>
+      </li>
+      <li class="espaco">
+        <figure class="foto"><img src={`${photos}/espaco-area-externa.webp`} srcset={srcsetFoto(`${photos}/espaco-area-externa.webp`, 1600, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 50vw" alt="Área externa com mesa posta diante da casa amarela" width="1600" height="900" loading="lazy" style="object-position:50% 62%"></figure>
+        <div class="espaco-detalhe" id="espaco-6"><p class="espaco-nome" aria-hidden="true">Área externa</p><p class="espaco-leg">200&nbsp;m² para&nbsp;receber convidados, criar lounges e&nbsp;ampliar as&nbsp;possibilidades de&nbsp;convivência.</p></div>
+        <h3><button type="button" class="espaco-botao" aria-expanded="false" aria-controls="espaco-6"><span class="espaco-num" aria-hidden="true">06</span><span>Área externa</span></button></h3>
+      </li>
+      <li class="espaco">
+        <figure class="foto"><img src={`${photos}/galeria-12.webp`} srcset={srcsetFoto(`${photos}/galeria-12.webp`, 1153, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 50vw" alt="Fire pit aceso entre as árvores, com cadeiras ao redor e caminho de pedriscos" width="1153" height="2048" loading="lazy" style="object-position:50% 62%"></figure>
+        <div class="espaco-detalhe" id="espaco-7"><p class="espaco-nome" aria-hidden="true">Fire pit</p><p class="espaco-leg">Um&nbsp;espaço acolhedor para&nbsp;reunir pessoas queridas ao&nbsp;redor da&nbsp;fogueira e&nbsp;aproveitar bons&nbsp;momentos.</p></div>
+        <h3><button type="button" class="espaco-botao" aria-expanded="false" aria-controls="espaco-7"><span class="espaco-num" aria-hidden="true">07</span><span>Fire pit</span></button></h3>
+      </li>
+    </ul>
+    <div class="espacos-progresso" aria-hidden="true"><span id="espacos-barra"></span></div>
+  </div>
+</section>
+
+<!-- ===================== EVENTOS ===================== -->
+<section id="eventos" class="secao eventos">
+  <div class="wrap">
+    <div class="topo-secao">
+      <svg viewBox="0 0 70 42" class="onda aparece" aria-hidden="true"><use href="#onda"/></svg>
+      <h2 class="aparece">Momentos especiais<br> merecem ser&nbsp;celebrados</h2>
+    </div>
+    <ul class="icones eventos-lista">
+      <li class="aparece" style="--d:0.00s"><svg aria-hidden="true"><use href="#ic-bodas"/></svg><span>Bodas</span></li>
+      <li class="aparece" style="--d:0.05s"><svg aria-hidden="true"><use href="#ic-aniversario"/></svg><span>Aniversários</span></li>
+      <li class="aparece" style="--d:0.10s"><svg aria-hidden="true"><use href="#ic-familia"/></svg><span>Celebrações em&nbsp;família</span></li>
+      <li class="aparece" style="--d:0.15s"><svg aria-hidden="true"><use href="#ic-batizado"/></svg><span>Batizados e&nbsp;outras comemorações</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== GASTRONOMIA ===================== -->
+<section id="gastronomia" class="secao gastronomia">
+  <div class="wrap">
+    <div class="topo-secao">
+      <svg viewBox="0 0 70 42" class="onda aparece" aria-hidden="true"><use href="#onda"/></svg>
+      <h2 class="aparece">Gastronomia<br class="br-m"> que também<br class="br-d"> faz<br class="br-m"> parte da&nbsp;história</h2>
+      <p class="texto aparece" style="--d:.08s">Sob a&nbsp;assinatura do <span class="nome">Chef&nbsp;Lucas&nbsp;Vieira</span>, a&nbsp;proposta valoriza uma&nbsp;cozinha autoral e&nbsp;afetiva, com&nbsp;influências portuguesas e&nbsp;espanholas. O&nbsp;cardápio é&nbsp;construído em&nbsp;conjunto com&nbsp;os&nbsp;anfitriões, considerando suas preferências e&nbsp;o&nbsp;estilo da&nbsp;celebração, para&nbsp;que os&nbsp;sabores também façam parte das&nbsp;boas lembranças desse&nbsp;encontro.</p>
+    </div>
+    <div class="gastro-painel" id="gastro-painel">
+      <button type="button" class="gastro-item aparece ativo" style="--d:0.00s" aria-label="Ampliar foto: Paella de carnes grelhadas servida na panela"><img src={`${photos}/gastronomia-01.webp`} srcset={srcsetFoto(`${photos}/gastronomia-01.webp`, 1400, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 60vw" alt="Paella de carnes grelhadas servida na panela" width="1400" height="788" loading="lazy"><span class="gastro-zoom" aria-hidden="true"><svg><use href="#ampliar"/></svg></span></button>
+      <button type="button" class="gastro-item aparece" style="--d:0.06s" aria-label="Ampliar foto: Mesa de charcutaria com queijos, frutas e flores"><img src={`${photos}/gastronomia-02.webp`} srcset={srcsetFoto(`${photos}/gastronomia-02.webp`, 900, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 60vw" alt="Mesa de charcutaria com queijos, frutas e flores" width="900" height="1600" loading="lazy" style="object-position:50% 58%"><span class="gastro-zoom" aria-hidden="true"><svg><use href="#ampliar"/></svg></span></button>
+      <button type="button" class="gastro-item aparece" style="--d:0.12s" aria-label="Ampliar foto: Aperitivos dourados servidos em tábuas e pratos"><img src={`${photos}/gastronomia-03.webp`} srcset={srcsetFoto(`${photos}/gastronomia-03.webp`, 1400, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 60vw" alt="Aperitivos dourados servidos em tábuas e pratos" width="1400" height="788" loading="lazy"><span class="gastro-zoom" aria-hidden="true"><svg><use href="#ampliar"/></svg></span></button>
+      <button type="button" class="gastro-item aparece" style="--d:0.18s" aria-label="Ampliar foto: Paella de frutos do mar colorida"><img src={`${photos}/gastronomia-04.webp`} srcset={srcsetFoto(`${photos}/gastronomia-04.webp`, 1400, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 60vw" alt="Paella de frutos do mar colorida" width="1400" height="788" loading="lazy"><span class="gastro-zoom" aria-hidden="true"><svg><use href="#ampliar"/></svg></span></button>
+      <button type="button" class="gastro-item aparece" style="--d:0.24s" aria-label="Ampliar foto: Mesa farta de queijos e aperitivos"><img src={`${photos}/gastronomia-05.webp`} srcset={srcsetFoto(`${photos}/gastronomia-05.webp`, 1400, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 60vw" alt="Mesa farta de queijos e aperitivos" width="1400" height="788" loading="lazy"><span class="gastro-zoom" aria-hidden="true"><svg><use href="#ampliar"/></svg></span></button>
+    </div>
+    <div class="gastro-progresso" aria-hidden="true"><span id="gastro-barra"></span></div>
+    <!-- celular: miniaturas para escolher a foto (cada seção da LP passa as fotos de um jeito) -->
+    <div class="gastro-miniaturas" role="group" aria-label="Escolher foto da gastronomia">
+      <button type="button" aria-pressed="true" aria-label="Mostrar foto: Paella de carnes grelhadas servida na panela"><img src={`${photos}/gastronomia-01.webp`} srcset={srcsetFoto(`${photos}/gastronomia-01.webp`, 1400, [160, 320])} sizes="120px" alt="" width="160" height="160" loading="lazy"></button>
+      <button type="button" aria-pressed="false" aria-label="Mostrar foto: Mesa de charcutaria com queijos, frutas e flores"><img src={`${photos}/gastronomia-02.webp`} srcset={srcsetFoto(`${photos}/gastronomia-02.webp`, 900, [160, 320])} sizes="120px" alt="" width="160" height="160" loading="lazy"></button>
+      <button type="button" aria-pressed="false" aria-label="Mostrar foto: Aperitivos dourados servidos em tábuas e pratos"><img src={`${photos}/gastronomia-03.webp`} srcset={srcsetFoto(`${photos}/gastronomia-03.webp`, 1400, [160, 320])} sizes="120px" alt="" width="160" height="160" loading="lazy"></button>
+      <button type="button" aria-pressed="false" aria-label="Mostrar foto: Paella de frutos do mar colorida"><img src={`${photos}/gastronomia-04.webp`} srcset={srcsetFoto(`${photos}/gastronomia-04.webp`, 1400, [160, 320])} sizes="120px" alt="" width="160" height="160" loading="lazy"></button>
+      <button type="button" aria-pressed="false" aria-label="Mostrar foto: Mesa farta de queijos e aperitivos"><img src={`${photos}/gastronomia-05.webp`} srcset={srcsetFoto(`${photos}/gastronomia-05.webp`, 1400, [160, 320])} sizes="120px" alt="" width="160" height="160" loading="lazy"></button>
+    </div>
+    <div class="gastro-controles">
+      <button type="button" class="seta" id="gastro-ant" aria-label="Foto anterior da gastronomia"><svg aria-hidden="true"><use href="#seta-esq"/></svg></button>
+      <button type="button" class="seta" id="gastro-prox" aria-label="Próxima foto da gastronomia"><svg aria-hidden="true"><use href="#seta-dir"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HOSPEDAGEM ===================== -->
+<section id="hospedagem" class="secao hospedagem">
+  <div class="wrap">
+    <div class="hosp-corpo">
+      <div class="hosp-texto">
+        <svg viewBox="0 0 70 42" class="onda aparece" aria-hidden="true"><use href="#onda"/></svg>
+        <h2 class="aparece">Mais comodidade para<br> receber quem vem de&nbsp;longe</h2>
+        <p class="texto aparece" style="--d:.08s">Para os&nbsp;convidados que&nbsp;desejam se&nbsp;hospedar próximo ao&nbsp;local da&nbsp;celebração, a&nbsp;CasaNós conta com uma&nbsp;parceria com&nbsp;o <span class="nome">Valinhos Plaza Hotel</span>, que&nbsp;oferece opções de&nbsp;hospedagem em <span class="nome">apartamentos e&nbsp;bangalôs</span>, além de&nbsp;estrutura de&nbsp;lazer.</p>
+        <p class="texto aparece hosp-extra" style="--d:.14s">Uma das&nbsp;entradas do&nbsp;hotel fica a&nbsp;apenas <span class="nome">200&nbsp;metros</span> da&nbsp;CasaNós, trazendo mais praticidade para&nbsp;quem vem de&nbsp;outras cidades.</p>
+      </div>
+      <figure class="foto hosp-foto hosp-troca aparece" style="--d:.1s"><img src={`${photos}/hospedagem_01.webp`} alt="Banheiro do Valinhos Plaza Hotel, com banheira de hidromassagem decorada com pétalas de rosa e bancada escura" width="634" height="476" loading="lazy"><img src={`${photos}/hospedagem_02.webp`} alt="Quarto do Valinhos Plaza Hotel, com cama de casal decorada com pétalas de rosa, espumante e vista para o jardim" width="633" height="476" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GALERIA ===================== -->
+<section id="galeria" class="secao galeria">
+  <div class="wrap">
+    <div class="topo-secao">
+      <svg viewBox="0 0 70 42" class="onda aparece" aria-hidden="true"><use href="#onda"/></svg>
+      <h2 class="aparece">Descubra os ambientes<br> da&nbsp;CasaNós</h2>
+    </div>
+  </div>
+  <div class="galeria-trilho" id="galeria-trilho" data-lenis-prevent-horizontal>
+    <button type="button" class="galeria-item" style="--ar:16/9"><img src={`${photos}/galeria_01.webp`} srcset={srcsetFoto(`${photos}/galeria_01.webp`, 1673, [480, 800])} sizes="(max-width: 700px) 533px, 820px" alt="Cerimônia ao entardecer sob árvores iluminadas, com corredor de flores brancas e o coreto ao fundo" width="1673" height="940" loading="lazy"></button>
+    <button type="button" class="galeria-item" style="--ar:16/9"><img src={`${photos}/galeria_06.webp`} srcset={srcsetFoto(`${photos}/galeria_06.webp`, 1672, [480, 800])} sizes="(max-width: 700px) 533px, 820px" alt="Salão com mesa de buffet, flores, velas e portas de vidro abertas para a área externa" width="1672" height="941" loading="lazy"></button>
+    <button type="button" class="galeria-item" style="--ar:16/9"><img src={`${photos}/galeria_05.webp`} srcset={srcsetFoto(`${photos}/galeria_05.webp`, 1280, [480, 800])} sizes="(max-width: 700px) 533px, 820px" alt="Construção térrea amarela com pérgola florida sob uma grande árvore" width="1280" height="720" loading="lazy"></button>
+    <button type="button" class="galeria-item" style="--ar:16/9"><img src={`${photos}/galeria_04.webp`} srcset={srcsetFoto(`${photos}/galeria_04.webp`, 1280, [480, 800])} sizes="(max-width: 700px) 533px, 820px" alt="Pérgola com buganvílias ao longo da casa amarela, com o logo da CasaNós na fachada" width="1280" height="720" loading="lazy"></button>
+    <button type="button" class="galeria-item" style="--ar:16/9"><img src={`${photos}/galeria_03.webp`} srcset={srcsetFoto(`${photos}/galeria_03.webp`, 1280, [480, 800])} sizes="(max-width: 700px) 533px, 820px" alt="Área externa coberta com toldos de lona, ao lado da casa amarela da CasaNós" width="1280" height="720" loading="lazy"></button>
+    <button type="button" class="galeria-item" style="--ar:16/9"><img src={`${photos}/galeria_02.webp`} srcset={srcsetFoto(`${photos}/galeria_02.webp`, 1280, [480, 800])} sizes="(max-width: 700px) 533px, 820px" alt="Banheiro com bancada de madeira, cubas de cerâmica e espelhos redondos pendurados" width="1280" height="720" loading="lazy"></button>
+  </div>
+  <div class="wrap galeria-controles">
+    <button type="button" class="seta" id="galeria-ant" aria-label="Fotos anteriores"><svg aria-hidden="true"><use href="#seta-esq"/></svg></button>
+    <div class="galeria-progresso" aria-hidden="true"><span id="galeria-barra"></span></div>
+    <button type="button" class="seta" id="galeria-prox" aria-label="Próximas fotos"><svg aria-hidden="true"><use href="#seta-dir"/></svg></button>
+  </div>
+</section>
+
+<!-- ===================== CONTATO ===================== -->
+<section id="contato" class="secao contato">
+  <figure class="contato-fundo" aria-hidden="true"><img src={`${photos}/contato.webp`} srcset={srcsetFoto(`${photos}/contato.webp`, 1673, [800, 1200, 1600])} sizes="100vw" alt="" width="1673" height="940" loading="lazy" decoding="async"></figure>
+  <div class="wrap contato-corpo">
+    <div class="contato-texto">
+      <svg viewBox="0 0 70 42" class="onda aparece" aria-hidden="true"><use href="#onda"/></svg>
+      <h2 class="aparece">Sua história<br> merece ser&nbsp;celebrada</h2>
+      <p class="texto aparece" style="--d:.08s">Preencha o&nbsp;formulário e, em&nbsp;breve, nosso time entrará em&nbsp;contato com&nbsp;você.</p>
+    </div>
+    <div class="cartao aparece" style="--d:.1s">
+      <LeadForm formId="lead-form-contato" variant="cartao" placeholders={ph} class="form-contato" />
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LOCALIZAÇÃO ===================== -->
+<section id="localizacao" class="secao local">
+  <div class="wrap local-corpo">
+    <div class="local-texto">
+      <svg viewBox="0 0 70 42" class="onda aparece" aria-hidden="true"><use href="#onda"/></svg>
+      <h2 class="aparece">Um cenário que<br> convida a&nbsp;reunir<br> e&nbsp;celebrar</h2>
+      <address class="local-endereco aparece" style="--d:.08s"><svg aria-hidden="true"><use href="#pino"/></svg><span>Rua Dr.&nbsp;Antônio Bento Ferraz, 500<br> Bairro Dois Córregos<br> Valinhos&nbsp;–&nbsp;SP, 13278-160</span></address>
+      <p class="aparece" style="--d:.14s"><a class="btn btn-contorno" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Dr.%20Ant%C3%B4nio%20Bento%20Ferraz%2C%20500%2C%20Valinhos%20-%20SP%2C%2013278-160" target="_blank" rel="noopener">Ver no mapa</a></p>
+    </div>
+    <figure class="foto local-foto aparece" style="--d:.1s"><img src={`${photos}/sobre-alameda.webp`} srcset={srcsetFoto(`${photos}/sobre-alameda.webp`, 2000, [480, 800, 1200])} sizes="(max-width: 900px) 100vw, 58vw" alt="Alameda de pedra com postes antigos entre o lago e o gramado da CasaNós" width="2000" height="1125" loading="lazy"></figure>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== RODAPÉ ===================== -->
+<footer class="rodape">
+  <div class="wrap rodape-linha">
+    <a class="rodape-logo" href="#topo" aria-label="CasaNós — voltar ao início"><img src={`${photos}/logo-casanos.svg`} alt="CasaNós" width="83" height="170" loading="lazy"></a>
+    <p class="rodape-direitos">Copyright © 2026 CasaNós<span class="rodape-traco"> -</span><br class="rodape-br"> Todos os&nbsp;direitos reservados</p>
+    <p class="rodape-credito">Desenvolvido por <a class="rodape-dmove" href="https://dmove.com.br" target="_blank" rel="noopener"><img src={`${photos}/logo-dmove.webp`} alt="Dmove" width="600" height="134" loading="lazy"></a></p>
+  </div>
+</footer>
+
+<!-- lightbox da galeria -->
+<dialog class="lightbox" id="lightbox" aria-label="Galeria de fotos">
+  <div class="lightbox-corpo" data-lenis-prevent>
+    <img src="" alt="">
+    <button type="button" class="lb-btn lb-fechar" aria-label="Fechar galeria"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+    <button type="button" class="lb-btn lb-ant" aria-label="Foto anterior"><svg aria-hidden="true"><use href="#seta-esq"/></svg></button>
+    <button type="button" class="lb-btn lb-prox" aria-label="Próxima foto"><svg aria-hidden="true"><use href="#seta-dir"/></svg></button>
+    <p class="lb-contador" aria-live="polite"></p>
+  </div>
+</dialog>
+
+  <script>
+    import { initForms } from '../scripts/forms';
+    import { initDateFields } from '../scripts/date-field';
+    import '../scripts/casamentos.js';
+
+    initDateFields();
+    initForms();
+  </script>
+</Base>

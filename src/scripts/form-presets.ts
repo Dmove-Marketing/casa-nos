@@ -101,6 +101,7 @@ export const formPresets: Record<'social' | 'corporativo' | 'geral', PresetField
 // Mapa de funil (slug) → preset. Corporativos ganham o campo "empresa".
 export const funnelPreset: Record<string, keyof typeof formPresets> = {
   casamentos: 'social',
+  celebracoes: 'social',
   debutantes: 'social',
   aniversarios: 'social',
   formaturas: 'social',
