@@ -1,6 +1,9 @@
 // Posts do blog: arquivos Markdown em src/content/blog/<slug>.md (o nome do arquivo vira a URL /blog/<slug>).
 // Frontmatter: title, description, date (AAAA-MM-DD), image (URL do CDN), imageAlt, category e, opcional,
-// draft: true (rascunho: aparece no `npm run dev`, mas fica fora do build, da listagem e do sitemap).
+// draft: true (rascunho: aparece no `npm run dev`, mas fica fora do build, da listagem e do sitemap) e
+// publishAt (agendamento: o post só entra no build feito a partir desse instante; antes disso fica fora da
+// listagem e do sitemap, como um rascunho). O site é estático, então o post só aparece quando um novo build
+// roda depois do horário: ver .github/workflows/publicar-post-agendado.yml.
 export interface Post {
   slug: string;
   title: string;
@@ -10,7 +13,15 @@ export interface Post {
   imageAlt: string;
   category: string;
   draft: boolean;
+  publishAt?: string;
   Content: any;
+}
+
+/** Post agendado: `publishAt` (ISO com fuso, ex.: 2026-12-18T10:00:00-03:00) ainda no futuro no momento do build. */
+function agendado(publishAt?: string) {
+  if (!publishAt) return false;
+  const quando = Date.parse(publishAt);
+  return Number.isFinite(quando) && Date.now() < quando;
 }
 
 const modulos = import.meta.glob<any>('../content/blog/*.md', { eager: true });
@@ -26,9 +37,10 @@ export function getPosts(): Post[] {
       imageAlt: m.frontmatter.imageAlt ?? '',
       category: m.frontmatter.category ?? 'Blog',
       draft: m.frontmatter.draft === true,
+      publishAt: m.frontmatter.publishAt ? String(m.frontmatter.publishAt) : undefined,
       Content: m.Content,
     }))
-    .filter((p) => import.meta.env.DEV || !p.draft)
+    .filter((p) => import.meta.env.DEV || (!p.draft && !agendado(p.publishAt)))
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
