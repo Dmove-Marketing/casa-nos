@@ -3,7 +3,8 @@
 // draft: true (rascunho: aparece no `npm run dev`, mas fica fora do build, da listagem e do sitemap) e
 // publishAt (agendamento: o post só entra no build feito a partir desse instante; antes disso fica fora da
 // listagem e do sitemap, como um rascunho). O site é estático, então o post só aparece quando um novo build
-// roda depois do horário: ver .github/workflows/publicar-post-agendado.yml.
+// roda depois do horário: é preciso disparar esse build na data (um push no main). Exemplo de workflow que faz
+// isso sozinho: .github/workflows/publicar-post-agendado.yml no commit b2f2b7c.
 export interface Post {
   slug: string;
   title: string;
