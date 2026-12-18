@@ -8,6 +8,8 @@ const CDN = 'https://media.dmove.com.br/clients/casa-nos';
 const FOTOS = `${CDN}/photos`;
 const INSTAGRAM = 'https://www.instagram.com/casanos.oficial/';
 const SITE = 'https://casanos.com.br/';
+// WhatsApp de atendimento (o mesmo número conectado na VOE e no site), com mensagem pronta.
+const WHATSAPP = 'https://wa.me/5511961979680?text=' + encodeURIComponent('Olá! Recebi o e-mail da CasaNós e quero agendar uma visita.');
 // Link de descadastro. A VOE (01/12/2026) não tem variável de descadastro no editor de templates;
 // vazio = o rodapé sai sem o link. Preencha com a URL/merge tag quando houver.
 const DESCADASTRO = '';
@@ -72,7 +74,7 @@ const assinatura = `
 </table>`;
 
 // ---------- página ----------
-function email({ arquivo, assunto, preheader, imagem, alt, corpo, cta }) {
+function email({ arquivo, assunto, preheader, imagem, alt, corpo, cta, depois = '' }) {
   const html = `<!doctype html>
 <html lang="pt-BR" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
 <head>
@@ -139,6 +141,7 @@ function email({ arquivo, assunto, preheader, imagem, alt, corpo, cta }) {
                 <td>
 ${corpo}
 ${botao(cta.rotulo, cta.href)}
+${depois}
 ${assinatura}
                 </td>
               </tr>
@@ -240,4 +243,62 @@ email({
     p('Será um prazer receber você.'),
   ].join('\n'),
   cta: { rotulo: 'Quero agendar minha visita', href: utm(SITE, 'email-3-visita') + '#contato' },
+});
+
+// ---------- fluxo 2: casamentos (Google Doc "E-mail marketing | CASANÓS", 3 e-mails) ----------
+email({
+  arquivo: 'casanos-casamento-email-1.html',
+  assunto: 'E se o seu casamento fosse aqui?',
+  preheader: 'Todo casamento começa com um sonho. E encontrar o lugar onde ele ganhará vida é uma das escolhas mais especiais dessa jornada.',
+  imagem: 'email-casamento-1-tenda.jpg',
+  alt: 'Área externa coberta com cortinas claras, lustres e mesas altas, onde um casal de noivos se abraça no centro',
+  corpo: [
+    p('Todo casamento começa com um sonho. E encontrar o lugar onde ele ganhará vida é uma das escolhas mais especiais dessa jornada.'),
+    p('Imagine trocar votos em meio à natureza, receber as pessoas que vocês amam e celebrar o início de um novo capítulo sob a luz do entardecer.'),
+    p('Na CasaNós, cada cenário tem sua própria maneira de encantar.'),
+    p('O romantismo do lago com coreto, a delicadeza dos jardins, o charme do pergolado e a intimidade da capela oferecem diferentes possibilidades para a cerimônia. O salão climatizado, integrado às áreas externas, convida a celebrar com conforto, elegância e liberdade.'),
+    p('São 40 mil m² de uma propriedade familiar, com aproximadamente 15 mil m² dedicados a eventos, cuidadosamente preparados para receber celebrações de até 120 convidados.'),
+    p('Um lugar onde a natureza é protagonista, a hospitalidade está nos detalhes e cada casamento pode expressar a essência de quem o celebra.'),
+    destaque('Seu amor tem uma história. Que tal descobrir o cenário onde ela ganhará um novo capítulo?'),
+  ].join('\n'),
+  cta: { rotulo: 'Veja as possibilidades para seu casamento', href: INSTAGRAM },
+});
+
+email({
+  arquivo: 'casanos-casamento-email-2.html',
+  assunto: 'O amor também se celebra à mesa',
+  preheader: 'Existem sabores que atravessam gerações, despertam memórias e nos transportam de volta aos dias mais felizes da nossa vida.',
+  imagem: 'email-casamento-2-buffet.jpg',
+  alt: 'Mesa de buffet no salão da CasaNós, com frutas, pães, sobremesas, flores brancas, samambaias e velas',
+  corpo: [
+    p('Existem sabores que atravessam gerações, despertam memórias e nos transportam de volta aos dias mais felizes da nossa vida.'),
+    p('Em um casamento, a gastronomia é uma das mais delicadas expressões de hospitalidade. É uma maneira de dizer, sem palavras, o quanto cada convidado é especial.'),
+    p('Na CasaNós, essa experiência leva a assinatura do Chef Lucas Vieira, que combina técnica, influências portuguesas e espanholas e a sensibilidade de uma cozinha autoral e afetiva.'),
+    p('Cada cardápio é construído em conjunto com os anfitriões, respeitando suas preferências, suas histórias e a identidade da celebração.'),
+    p('Dos primeiros brindes aos sabores compartilhados à mesa, a gastronomia acompanha o ritmo da festa e transforma o encontro em uma experiência memorável.'),
+    p('Porque celebrar o amor também é reunir pessoas queridas, compartilhar bons momentos e criar memórias que permanecem muito além daquele dia.'),
+    destaque('Uma celebração única merece sabores que também contem a sua história.'),
+  ].join('\n'),
+  cta: { rotulo: 'Descubra a gastronomia da CasaNós', href: INSTAGRAM },
+});
+
+email({
+  arquivo: 'casanos-casamento-email-3.html',
+  assunto: 'Uma casa de histórias, pronta para receber a sua',
+  preheader: 'Alguns lugares carregam algo que não se constrói da noite para o dia: história, identidade e pertencimento.',
+  imagem: 'email-casamento-3-casa.jpg',
+  alt: 'Casa amarela da CasaNós com pérgola de buganvílias sob uma grande árvore, em um dia de sol',
+  corpo: [
+    p('Alguns lugares carregam algo que não se constrói da noite para o dia: história, identidade e pertencimento.'),
+    p('Desde 1983, esta propriedade em Valinhos é cenário de encontros, afetos e memórias de uma família.'),
+    p('Em fevereiro de 2027, um novo capítulo começa. A CasaNós abre oficialmente suas portas para acolher outras histórias e celebrar aquilo que torna a vida verdadeiramente especial.'),
+    p('Natureza preservada, jardins, lago com coreto, capela, salão climatizado e gastronomia autoral assinada pelo Chef Lucas Vieira compõem uma experiência que une tradição, elegância e hospitalidade.'),
+    p('Tudo isso em uma localização privilegiada, no interior de São Paulo, com fácil acesso pela Rodovia Anhanguera.'),
+    p('Nossa agenda de 2027 já está aberta e estamos recebendo visitas mediante agendamento.'),
+    p('Se vocês estão planejando um casamento ou uma celebração especial, este é o momento de conhecer de perto os nossos espaços, compartilhar seus sonhos e descobrir as possibilidades para o grande dia.'),
+    p('Queremos recebê-los pessoalmente, caminhar juntos pela propriedade e apresentar tudo o que estamos preparando com tanto cuidado.'),
+    destaque('Há lugares que precisam ser sentidos para serem escolhidos.'),
+  ].join('\n'),
+  cta: { rotulo: 'Quero agendar minha visita', href: WHATSAPP },
+  depois: p('Será uma alegria receber vocês.').replace('margin:0 0 20px;', 'margin:22px 0 0;text-align:center;'),
 });
