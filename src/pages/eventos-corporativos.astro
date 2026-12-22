@@ -16,15 +16,15 @@ const ph = { empresa: 'Sua empresa', nome: 'Seu nome', telefone: '(19) 90000-000
 const title = 'Eventos corporativos em Valinhos | CasaNós';
 const description = 'Realize eventos corporativos na CasaNós, em Valinhos (SP): estrutura para até 80 convidados, gastronomia e ambientes versáteis para integrar sua equipe.';
 const canonical = `https://${config.domain}/eventos-corporativos`;
-const heroSet = `${photos}/corporativo-hero-1600.webp 1600w, ${photos}/corporativo-hero-2560.webp 2560w`;
-const heroSizes = '(max-width: 767px) 240vw, 115vw';
+const hero = `${photos}/corporativo-hero-premiacao.webp`;          // 1600×901
+const heroCelular = `${photos}/corporativo-hero-premiacao-celular.webp`; // 600×901
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'EventVenue',
   name: 'CasaNós',
   description,
   url: canonical,
-  image: `${photos}/corporativo-hero-1600.webp`,
+  image: hero,
   maximumAttendeeCapacity: 80,
   address: {
     '@type': 'PostalAddress',
@@ -41,7 +41,7 @@ const jsonLd = {
   title={title}
   description={description}
   canonical={canonical}
-  ogImage={`${photos}/corporativo-hero-1600.webp`}
+  ogImage={hero}
   theme="light"
   jsonLd={jsonLd}
   favicon={`${photos}/favicon.webp`}
@@ -52,8 +52,8 @@ const jsonLd = {
   <Fragment slot="head">
     <meta name="theme-color" content="#F4ECE1" />
     <!-- LCP: preload que casa com o <picture> do hero (celular x computador) -->
-    <link rel="preload" as="image" type="image/webp" href={`${photos}/corporativo-hero-celular.webp`} media="(max-width: 560px)" fetchpriority="high" />
-    <link rel="preload" as="image" type="image/webp" href={`${photos}/corporativo-hero-1600.webp`} imagesrcset={heroSet} imagesizes={heroSizes} media="(min-width: 561px)" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" href={heroCelular} media="(max-width: 560px)" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" href={hero} media="(min-width: 561px)" fetchpriority="high" />
     <link rel="preload" href={`${fonts}/Franie-Light.woff2`} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={`${fonts}/ClarityCity-Light.woff2`} as="font" type="font/woff2" crossorigin />
     <script is:inline>document.documentElement.classList.add('js');</script>
@@ -81,9 +81,8 @@ const jsonLd = {
 <section id="topo" class="hero">
   <figure class="hero-foto">
     <picture>
-      <source media="(max-width: 560px)" type="image/webp" srcset={`${photos}/corporativo-hero-celular.webp`}>
-      <source type="image/webp" srcset={heroSet} sizes={heroSizes}>
-      <img src={`${photos}/corporativo-hero-1600.webp`} srcset={heroSet} sizes={heroSizes} alt="Casas amarelas da CasaNós com salas envidraçadas e pérgola florida sob uma grande árvore" width="2560" height="1440" fetchpriority="high">
+      <source media="(max-width: 560px)" type="image/webp" srcset={heroCelular}>
+      <img src={hero} alt="Premiação no pátio coberto da CasaNós, com palco, mesas postas e convidados ao entardecer" width="1600" height="901" fetchpriority="high">
     </picture>
   </figure>
   <div class="hero-cena">
@@ -244,7 +243,6 @@ const jsonLd = {
   </div>
   <div class="galeria-trilho" id="galeria-trilho" data-lenis-prevent-horizontal>
     <button type="button" class="galeria-item" style="--ar:16/9"><img src={`${photos}/corporativo-galeria-auditorio.webp`} srcset={srcsetFoto(`${photos}/corporativo-galeria-auditorio.webp`, 1536, [480, 800])} sizes="(max-width: 700px) 533px, 820px" alt="Auditório montado com cadeiras, poltronas no palco, telão e portas de vidro para o jardim" width="1536" height="941" loading="lazy"></button>
-    <button type="button" class="galeria-item" style="--ar:16/9"><img src={`${photos}/corporativo-galeria-premiacao.webp`} srcset={srcsetFoto(`${photos}/corporativo-galeria-premiacao.webp`, 1600, [480, 800])} sizes="(max-width: 700px) 533px, 820px" alt="Ambientação de premiação no pátio coberto da CasaNós, com palco, mesas postas, mesas bistrô e lounge" width="1600" height="901" loading="lazy"></button>
     <button type="button" class="galeria-item" style="--ar:16/9"><img src={`${photos}/galeria-10.webp`} srcset={srcsetFoto(`${photos}/galeria-10.webp`, 2000, [480, 800])} sizes="(max-width: 700px) 533px, 820px" alt="Sala de eventos com cadeiras em fileiras, mesa de apoio e telão" width="2000" height="1316" loading="lazy"></button>
     <button type="button" class="galeria-item" style="--ar:16/9"><img src={`${photos}/galeria_06.webp`} srcset={srcsetFoto(`${photos}/galeria_06.webp`, 1672, [480, 800])} sizes="(max-width: 700px) 533px, 820px" alt="Salão com mesa de buffet, flores, velas e portas de vidro abertas para a área externa" width="1672" height="941" loading="lazy"></button>
     <button type="button" class="galeria-item" style="--ar:16/9"><img src={`${photos}/corporativo-galeria-palestra.webp`} srcset={srcsetFoto(`${photos}/corporativo-galeria-palestra.webp`, 1600, [480, 800])} sizes="(max-width: 700px) 533px, 820px" alt="Palestra no pátio coberto da CasaNós, com plateia em cadeiras, palco com telão e salão envidraçado ao lado" width="1600" height="901" loading="lazy"></button>
