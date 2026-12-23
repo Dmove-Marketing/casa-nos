@@ -1,0 +1,212 @@
+---
+// Seção "Formatos e capacidades" da home. Os números vêm do doc de copy; as plantas são SVG
+// redesenhados a partir do infográfico da cliente (ilustram a montagem, não a contagem exata de lugares).
+type Salao = 'int' | 'ext';
+
+const LARGURA: Record<Salao, number> = { int: 196, ext: 284 };   // mesma escala: o externo é mais comprido
+const ALTURA = 60;
+
+const n = (v: number) => +v.toFixed(1);
+const rect = (x: number, y: number, w: number, h: number, rx = 0.8, extra = '') =>
+  `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${rx}"${extra}/>`;
+const circ = (cx: number, cy: number, r: number) => `<circle cx="${n(cx)}" cy="${n(cy)}" r="${r}"/>`;
+const serie = (qtd: number, inicio: number, passo: number) => Array.from({ length: qtd }, (_, i) => inicio + i * passo);
+
+const palco = () => rect(8, 14, 11, 32, 1, ' class="cheio"');
+
+const auditorio = (s: Salao) => serie(s === 'int' ? 8 : 12, 40, s === 'int' ? 14.6 : 15.6)
+  .flatMap((x) => serie(5, 13, 7).map((y) => `<path d="M${n(x)} ${y}h2.8a2.6 2.6 0 0 1 0 5.2h-2.8z"/>`))
+  .join('');
+
+// cadeiras em "<": os dois braços abrem para o fundo da sala
+const espinha = (s: Salao) => serie(s === 'int' ? 6 : 7, 40, s === 'int' ? 19.5 : 27)
+  .flatMap((x) => serie(3, 0, 1).flatMap((i) => [
+    [x + i * 5.4, 23.5 - i * 4.6, -40],
+    [x + i * 5.4, 36.5 + i * 4.6, 40],
+  ]))
+  .map(([x, y, a]) => rect(x, y - 2.5, 5, 5, 0.8, ` transform="rotate(${a} ${n(x + 2.5)} ${n(y)})"`))
+  .join('');
+
+const escolar = (s: Salao) => serie(s === 'int' ? 5 : 7, 40, s === 'int' ? 22.5 : 26)
+  .flatMap((x) => serie(3, 10, 15).map((y) => rect(x, y, 5.5, 10) + rect(x + 7.5, y + 3, 3.5, 4)))
+  .join('');
+
+// U com a abertura voltada para o telão
+const formatoU = (s: Salao) => {
+  const qtd = s === 'int' ? 6 : 9;
+  const passo = s === 'int' ? 15 : 17;
+  const fim = 40 + qtd * passo;
+  const bracos = serie(qtd, 40, passo).flatMap((x) => [
+    rect(x, 12, passo, 5.5, 0.5, ' class="cheio"'),
+    rect(x, 42.5, passo, 5.5, 0.5, ' class="cheio"'),
+    ...[0.3, 0.7].flatMap((f) => [circ(x + passo * f, 8.8, 2), circ(x + passo * f, 51.2, 2)]),
+  ]);
+  const fundo = [12, 30].map((y) => rect(fim, y, 5.5, 18, 0.5, ' class="cheio"'));
+  const cadeirasFundo = [21, 30, 39].map((y) => circ(fim + 9, y, 2));
+  return [...bracos, ...fundo, ...cadeirasFundo].join('');
+};
+
+const mesaRedonda = (cx: number, cy: number) =>
+  circ(cx, cy, 5) + serie(8, 0, Math.PI / 4).map((a) => circ(cx + 7.4 * Math.cos(a), cy + 7.4 * Math.sin(a), 1.7)).join('');
+
+const banquete = (s: Salao) => {
+  const [cima, baixo] = s === 'int'
+    ? [serie(4, 47, 32), serie(5, 31, 32)]
+    : [serie(5, 45, 38), serie(6, 26, 38.4)];
+  return [...cima.map((x) => mesaRedonda(x, 18)), ...baixo.map((x) => mesaRedonda(x, 42))].join('');
+};
+
+const coquetel = (s: Salao) => {
+  const linhas: [number, number, number][] = s === 'int'   // y, primeiro x, quantidade
+    ? [[11, 28, 5], [22, 44, 4], [36, 27, 5], [48, 42, 4]]
+    : [[10, 38, 12], [21, 26, 13], [35, 36, 12], [48, 25, 13]];
+  const passo = s === 'int' ? 31 : 19;
+  return linhas.flatMap(([y, x0, qtd]) => serie(qtd, x0, passo).map((x) => circ(x, y, 2.8))).join('');
+};
+
+// sofá horizontal (deitado) e vertical (em pé), com os dois braços marcados
+const sofa = (x: number, y: number) => rect(x, y, 22, 8, 2) + `<path d="M${x + 4} ${y}v8M${x + 18} ${y}v8M${x + 4} ${y + 2.5}h14"/>`;
+const sofaEmPe = (x: number, y: number) => rect(x, y, 8, 22, 2) + `<path d="M${x} ${y + 4}h8M${x} ${y + 18}h8M${x + 2.5} ${y + 4}v14"/>`;
+
+const lounge = (s: Salao) => {
+  if (s === 'int') {
+    return serie(4, 26, 40).map((x) => sofa(x, 9) + sofa(x, 43) + circ(x + 14, 30, 3.4)).join('');
+  }
+  return [
+    sofa(20, 8), sofaEmPe(20, 24), circ(36, 30, 3.4), circ(52, 17, 3.4), circ(51, 49, 2.6), circ(60, 49, 2.6),
+    sofa(76, 9), sofa(76, 43), circ(94, 30, 3.4), circ(112, 49, 3.4),
+    sofaEmPe(126, 28), sofaEmPe(142, 28), circ(138, 12, 3.4), circ(158, 49, 3.4),
+    sofa(174, 9), sofaEmPe(188, 21), sofa(174, 43), circ(214, 18, 3.4), circ(212, 49, 2.6), circ(221, 49, 2.6),
+    sofa(238, 9), sofaEmPe(252, 21), sofa(238, 43), circ(244, 30, 3.4),
+  ].join('');
+};
+
+const planta = (salao: Salao, desenho: (s: Salao) => string, comPalco: boolean) => {
+  const w = LARGURA[salao];
+  const escada = serie(13, 4, 4.3).map((y) => `M${w - 15} ${n(y)}h14`).join('');
+  return `<svg class="planta planta-${salao}" viewBox="0 0 ${w} ${ALTURA}" aria-hidden="true" focusable="false">`
+    + rect(0.5, 0.5, w - 1, ALTURA - 1, 2, ' class="sala"')
+    + `<path class="escada" d="M${w - 15} .5v59${escada}"/>`
+    + (comPalco ? palco() : '')
+    + desenho(salao)
+    + '</svg>';
+};
+
+const formatos = [
+  { nome: 'Auditório', desenho: auditorio, palco: true, int: '80', ext: '150', total: '230' },
+  { nome: 'Espinha de peixe', desenho: espinha, palco: true, int: '40', ext: '120', total: '155–170' },
+  { nome: 'Escolar', desenho: escolar, palco: true, int: '40', ext: '90', total: '130–140' },
+  { nome: 'Formato U', desenho: formatoU, palco: true, int: '25', ext: '50', total: '74–86' },
+  { nome: 'Banquete', desenho: banquete, palco: false, int: '50', ext: '110', total: '150–170' },
+  { nome: 'Coquetel', desenho: coquetel, palco: false, int: '100', ext: '170', total: '250–280' },
+  { nome: 'Lounge / Social', desenho: lounge, palco: false, int: '40', ext: '80', total: '115–135' },
+];
+---
+
+<section class="secao capacidades" id="capacidades">
+  <div class="c">
+    <div class="capacidades-cab centro">
+      <svg class="onda" viewBox="0 0 70 42" aria-hidden="true" data-revela><use href="#onda"/></svg>
+      <h2 class="titulo-secao" data-revela>Um espaço, <br class="m">infinitas possibilidades</h2>
+      <p data-revela>Do corporativo ao social, da cerimônia ao coquetel</p>
+    </div>
+
+    <!-- roles explícitos: no celular a tabela vira cartões (display muda) e sem eles perderia a semântica -->
+    <table class="cap-tabela" role="table" data-revela>
+      <caption class="sr">Capacidade em pessoas por formato de montagem</caption>
+      <thead role="rowgroup">
+        <tr role="row">
+          <th role="columnheader" scope="col" class="col-formato">Formato de montagem</th>
+          <th role="columnheader" scope="col" class="col-int">Salão interno</th>
+          <th role="columnheader" scope="col" class="col-ext">Salão externo</th>
+          <th role="columnheader" scope="col" class="col-total">Capacidade combinada de referência</th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        {formatos.map((f) => (
+          <tr role="row">
+            <th role="rowheader" scope="row" class="cel-formato">{f.nome}</th>
+            <td role="cell" class="cel-int">
+              <div class="cel">
+                <span class="cel-num"><span class="cel-rotulo">Interno</span><small>até</small> <strong>{f.int}</strong></span>
+                <Fragment set:html={planta('int', f.desenho, f.palco)} />
+              </div>
+            </td>
+            <td role="cell" class="cel-ext">
+              <div class="cel">
+                <span class="cel-num"><span class="cel-rotulo">Externo</span><small>até</small> <strong>{f.ext}</strong></span>
+                <Fragment set:html={planta('ext', f.desenho, f.palco)} />
+              </div>
+            </td>
+            <td role="cell" class="cel-total"><span class="cel-rotulo">Combinada</span><small>até</small> <strong>{f.total}</strong></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    <div class="cap-notas">
+      <p><strong>Salão interno:</strong> 90–95 m² · climatizado</p>
+      <p><strong>Salão externo (pergolado):</strong> 194 m² · área descoberta</p>
+      <p class="cap-aviso">Capacidades estimadas, em pessoas. Podem variar com palco, buffet, pista de dança e audiovisual. Validar conforme projeto final, normas do Corpo de Bombeiros e legislação vigente.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .capacidades-cab{margin-bottom:clamp(36px,4.4vw,60px)}
+  .capacidades-cab p{margin-top:18px}
+
+  .cap-tabela{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;border:1px solid var(--cor-borda);border-radius:var(--raio-foto);overflow:hidden;background:#fff}
+  .cap-tabela thead th{padding:18px 16px;font-size:12px;font-weight:500;line-height:1.35;letter-spacing:.14em;text-transform:uppercase;color:var(--cor-papel);vertical-align:middle}
+  .col-formato{width:18%;background:var(--cor-nevoa);text-align:left;color:var(--cor-rubi)!important}
+  .col-int{width:28%;background:var(--cor-rubi)}
+  .col-ext{width:39%;background:#8F6500}   /* mostarda escurecida: contraste 5:1 com o texto claro */
+  .col-total{width:15%;background:var(--cor-texto)}
+  .cap-tabela thead .col-total,.cap-tabela tbody .cel-total{padding-inline:8px}
+  .cap-tabela tbody th,.cap-tabela tbody td{padding:14px 16px;border-top:1px solid var(--cor-borda);vertical-align:middle}
+  .cel-formato{text-align:left;font-family:var(--fonte-titulo);font-weight:400;font-size:clamp(18px,1.5vw,22px);line-height:1.15;color:var(--cor-rubi)}
+  .cel{display:flex;align-items:center;gap:14px}
+  .cel-num,.cel-total{text-align:center;line-height:1}
+  .cel-num{flex:none;width:60px;white-space:nowrap}
+  .cap-tabela small{display:block;font-size:11px;letter-spacing:.08em;color:var(--cor-texto-suave);margin-bottom:4px}
+  .cap-tabela strong{font-family:var(--fonte-titulo);font-weight:400;font-size:clamp(22px,2vw,30px);color:var(--cor-texto);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .cel-total{background:var(--cor-nevoa)}
+  @media (max-width:1150px){.cap-tabela .cel-total strong{font-size:21px}}
+  .cel-total strong{color:var(--cor-rubi)}
+  .cel-rotulo{display:none}
+
+  /* plantas: o SVG entra por set:html, por isso os seletores :global */
+  .cel :global(.planta){flex:1;min-width:0;height:auto;fill:none;stroke:#55574F;stroke-width:.8;overflow:visible}
+  .cel :global(.planta .sala){fill:var(--cor-papel)}
+  .cel :global(.planta .cheio){fill:var(--cor-borda)}
+  .cel :global(.planta .escada){stroke:#A9A498}
+
+  .cap-notas{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px 32px;font-size:14px;line-height:1.4}
+  .cap-notas p{margin:0}
+  .cap-notas strong{font-weight:500;color:var(--cor-rubi)}
+  .cap-notas .cap-aviso{flex-basis:100%;font-size:12px;color:var(--cor-texto-suave)}
+
+  /* telas estreitas: cada formato vira um cartão */
+  @media (max-width:1000px){
+    .cap-tabela,.cap-tabela tbody{display:block}
+    .cap-tabela{border:0;border-radius:0;background:none;overflow:visible}
+    .cap-tabela thead{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .cap-tabela tbody{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+    .cap-tabela tbody tr{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"formato" "total" "int" "ext";row-gap:10px;padding:16px;background:#fff;border:1px solid var(--cor-borda);border-radius:var(--raio-foto)}
+    .cap-tabela tbody th,.cap-tabela tbody td{display:block;padding:0;border:0}
+    .cel-formato{grid-area:formato;font-size:21px}
+    .cel-int{grid-area:int}
+    .cel-ext{grid-area:ext}
+    .cap-tabela .cel-total{grid-area:total;background:none;text-align:left;white-space:nowrap;margin-top:-4px;padding-bottom:10px;border-bottom:1px solid var(--cor-borda)}
+    .cel-total small{display:inline;margin:0 2px}
+    .cel-total strong{font-size:22px}
+    .cel-rotulo{display:block;font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--cor-texto-suave);margin-bottom:5px}
+    .cel-total .cel-rotulo{display:inline;margin:0 4px 0 0}
+    .cel{gap:12px}
+    .cel-num{width:70px;text-align:left}
+    .cel-num small{display:inline;margin-right:3px}
+    .cel-num strong{font-size:21px}
+    /* mesma escala nas duas plantas: a interna ocupa 196/284 da largura da externa */
+    .cel :global(.planta-int){flex:0 1 calc((100% - 82px) * .69)}
+  }
+</style>

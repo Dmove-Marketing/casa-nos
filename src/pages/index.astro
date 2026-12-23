@@ -6,6 +6,7 @@ import SiteSprite from '../components/site/SiteSprite.astro';
 import SiteHeader from '../components/site/SiteHeader.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
 import LeadForm from '../components/LeadForm.astro';
+import Capacidades from '../components/site/Capacidades.astro';
 import config from '../../config.json';
 import { srcsetFoto } from '../lib/cdn';
 import '../styles/site.css';
@@ -226,6 +227,9 @@ const jsonLd = {
         </div>
       </div>
     </section>
+
+    <!-- CAPACIDADES -->
+    <Capacidades />
 
     <!-- GASTRONOMIA -->
     <section class="secao gastronomia" id="gastronomia">
